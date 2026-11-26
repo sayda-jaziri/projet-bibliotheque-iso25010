@@ -1,9 +1,14 @@
 # Bibliothèque – projet qualité ISO/IEC 25010
 
-Application de gestion de bibliothèque (catalogue, prêts, pénalités, réservations) développée
-avec une stratégie de test multi-couches. Voir `docs/matrice_tracabilite.md`.
+Application de gestion de bibliothèque (catalogue, prêts, pénalités, réservations, tableau de bord,
+journal d'audit) développée avec une stratégie de test multi-couches.
 
-**Stack** : FastAPI · SQLAlchemy 2 · PostgreSQL (SQLite pour les tests) · Jinja2 · JWT (cookie HttpOnly) · bcrypt · Docker Compose.
+- **Rapport final** : [`docs/rapport_final_ISO25010.md`](docs/rapport_final_ISO25010.md) (et `.pdf`)
+- **Matrice de traçabilité** : [`docs/matrice_tracabilite.md`](docs/matrice_tracabilite.md)
+- **Preuves** (captures, logs bruts, rapports HTML) : [`reports/`](reports/)
+
+**Stack** : FastAPI · SQLAlchemy 2 · PostgreSQL 16 (SQLite pour les tests) · Jinja2 · JWT (cookie HttpOnly) ·
+bcrypt · jeton anti-CSRF · Docker Compose.
 
 ## 1. Installation
 
@@ -13,7 +18,10 @@ Pré-requis : Docker Desktop.
 copy .env.example .env      # puis modifier les valeurs
 docker compose up --build
 ```
-Ouvrir http://localhost:8000 (pages) et http://localhost:8000/docs (API).
+Ouvrir http://localhost:8000 (application) et http://localhost:8000/docs (documentation de l'API, servie en local).
+
+Variables utiles : `SEED_LIVRES` (nombre de livres de démonstration, 200 par défaut ; 10000 pour les tests de
+charge), `APP_PORT` (port publié, 8000 par défaut), `WORKERS` (processus uvicorn, 2 par défaut).
 
 ### Option B – En local (Python 3.11+)
 ```powershell
@@ -32,31 +40,38 @@ Sans `DATABASE_URL`, l'application utilise un fichier SQLite `bibliotheque.db`.
 | Bibliothécaire | biblio@biblio.tn | Biblio1234! |
 | Adhérent | adh1@biblio.tn … adh20@biblio.tn | Adherent1234! |
 
-## 2. Lancer les tests et générer les preuves (`reports/`)
+## 2. Lancer les tests et générer les preuves
+
+Toutes les commandes s'exécutent depuis la racine du projet, environnement virtuel activé.
+`tools/preuves.py commande` exécute une commande, enregistre sa sortie brute dans `reports/logs/` et en fait
+une capture dans `reports/screenshots/`.
 
 | Couche | Commande |
 |---|---|
-| Unitaires + intégration + fiabilité + couverture | `pytest --cov=app --cov-report=html:reports/coverage --html=reports/pytest.html --self-contained-html` |
-| Unitaires seulement | `pytest tests/unit -v` |
-| Qualité du code | `ruff check app tests scripts` |
-| Complexité | `radon cc app -a -s > reports/complexite.txt` |
-| SAST (TP2) | `bandit -r app -c pyproject.toml -f html -o reports/bandit.html` |
-| SCA (TP2) | `pip-audit -r requirements.txt` |
-| E2E + compatibilité | voir `tests/e2e/test_parcours.py` |
-| API | voir `tests/api/README.md` |
-| Performance | voir `tests/performance/locustfile.py` |
-| DAST (TP3) | ZAP › Automated Scan › `http://localhost:8000` › Attack › Report HTML (`reports/zap_avant.html`, `reports/zap_apres.html`) |
+| Unitaires + intégration + fiabilité + couverture | `pytest --cov=app --cov-branch --cov-report=html:reports/coverage --html=reports/pytest.html --self-contained-html` |
+| Environnement de test Docker (10 000 livres, port 8001) | `$env:SEED_LIVRES="10000"; $env:APP_PORT="8001"; docker compose -p biblio-propre up -d --build` |
+| API (Newman) | voir [`tests/api/README.md`](tests/api/README.md) |
+| E2E Edge / Chrome | `$env:E2E_BASE_URL="http://localhost:8001"; pytest tests/e2e/test_parcours.py -m e2e --browser-channel msedge` (puis `chrome`) |
+| Accessibilité (axe-core) | `pytest tests/e2e/test_accessibilite.py -m e2e --browser-channel msedge` puis `python tools/resume_axe.py` |
+| Fiabilité réelle (panne PostgreSQL) | `python tools/fiabilite_docker.py --url http://127.0.0.1:8001 --projet biblio-propre` |
+| Performance (Locust) | voir [`tests/performance/locustfile.py`](tests/performance/locustfile.py) (utiliser `127.0.0.1`, pas `localhost`) |
+| Qualité du code | `ruff check .` · `radon cc app -a -s` · `radon mi app -s` |
+| SAST | `bandit -r app -c pyproject.toml` |
+| SCA | `docker run --rm -v "${PWD}:/src:ro" python:3.12-slim sh /src/tools/pip_audit_docker.sh` |
+| DAST (OWASP ZAP) | `tools\zap_scans.cmd full` / `tools\zap_scans.cmd api` (voir le fichier) |
+| Rapport PDF | `python tools/generer_pdf.py` |
 
 ## 3. Architecture (en couches)
 
 ```
-routes/ (API + pages)  →  services/ (règles métier, transactions)  →  models.py (SQLAlchemy)  →  BDD
-          │                      │
-     security.py            audit.py (journal)
+Navigateur ─► routes/pages.py (HTML) ─┐
+Client API ─► routes/*.py (JSON) ─────┼─► services/ (règles métier, transactions) ─► models.py ─► PostgreSQL
+                                      └─ security.py (JWT, rôles, CSRF, anti force brute) · services/audit.py
 ```
 - `app/services/regles.py` : règles RM1–RM7 et workflow, en **fonctions pures** (testables sans BDD).
 - `app/services/prets.py` : cas d'utilisation transactionnels (tout ou rien).
-- `app/main.py` : en-têtes de sécurité, gestion des erreurs (aucune trace technique renvoyée).
+- `app/routes/pages.py` : interface web ; réutilise les mêmes fonctions métier que l'API.
+- `app/main.py` : en-têtes de sécurité (CSP stricte), jeton CSRF, gestion des erreurs (aucune trace technique).
 
 ### Entités et relations
 `Livre` N-N `Auteur` · `Livre` 1-N `Exemplaire` · `Utilisateur` 1-N `Pret` · `Exemplaire` 1-N `Pret` ·
@@ -65,15 +80,11 @@ routes/ (API + pages)  →  services/ (règles métier, transactions)  →  mode
 ### Rôles
 | Action | Admin | Bibliothécaire | Adhérent |
 |---|---|---|---|
-| Gérer les comptes, voir l'audit | ✔ | | |
-| Gérer le catalogue, prêts, retours, pénalités, tableau de bord | ✔ | ✔ | |
-| Consulter le catalogue | ✔ | ✔ | ✔ |
-| Voir ses prêts, réserver | | | ✔ |
+| Gérer les comptes, consulter le journal d'audit | ✔ | | |
+| Gérer le catalogue, prêts, retours, pénalités ; tableau de bord | ✔ | ✔ | |
+| Consulter le catalogue et les fiches livres | ✔ | ✔ | ✔ |
+| Voir ses prêts, réserver un livre indisponible | | | ✔ |
 
-## 4. Ce qui reste à faire (squelette)
-- [ ] Pages HTML pour prêts, réservations, gestion du catalogue (aujourd'hui : API complète, pages = connexion, catalogue, tableau de bord)
-- [ ] Limitation des tentatives de connexion (anti force brute)
-- [ ] Migrations Alembic (aujourd'hui : `create_all` au démarrage)
-- [ ] Collection Postman, tests Playwright à enrichir, exécution Locust et ZAP
-- [ ] Recette utilisateur (SUS) et Lighthouse
-- [ ] Remplir la matrice de traçabilité avec les résultats réels
+## 4. Limites connues
+Voir la section « Limites » du rapport final (recette SUS avec de vrais utilisateurs à réaliser par le groupe,
+migrations Alembic, limiteur de connexion en mémoire par processus, etc.).

@@ -1,4 +1,4 @@
-﻿"""Données de démonstration / de test de charge (idempotent : ne fait rien si déjà rempli).
+"""Données de démonstration / de test de charge (idempotent : ne fait rien si déjà rempli).
 
     python -m scripts.seed                 # 200 livres
     python -m scripts.seed --livres 10000  # pour les tests de performance
@@ -11,12 +11,15 @@ Comptes créés (valeurs de TEST uniquement, à ne jamais utiliser en production
 
 import argparse
 import random
+from datetime import date, timedelta
 
 from sqlalchemy import select
 
 from app.database import Base, SessionLocal, engine
 from app.models import Auteur, Exemplaire, Livre, Role, Utilisateur
 from app.security import hacher_mot_de_passe
+from app.services import prets
+from app.services.erreurs import RegleMetierError
 from app.services.regles import cle_isbn13
 
 CATEGORIES = ["Roman", "Informatique", "Histoire", "Sciences", "Jeunesse", "Philosophie"]
@@ -66,7 +69,22 @@ def main(nb_livres: int):
             if i % 1000 == 0:
                 db.flush()
         db.commit()
-        print(f"OK : 22 utilisateurs, 100 auteurs, {nb_livres} livres créés.")
+
+        # Quelques prêts de démonstration (dont certains en retard) pour le tableau de bord
+        biblio = db.scalar(select(Utilisateur).where(Utilisateur.email == "biblio@biblio.tn"))
+        adherents = db.scalars(select(Utilisateur).where(Utilisateur.role == Role.ADHERENT)).all()
+        exemplaires = db.scalars(select(Exemplaire).order_by(Exemplaire.id).limit(24)).all()
+        nb_prets = 0
+        for i, exemplaire in enumerate(exemplaires):
+            adherent = adherents[i % len(adherents)]
+            debut = date.today() - timedelta(days=rng.randint(0, 25))
+            try:
+                prets.emprunter(db, adherent.id, exemplaire.id, biblio, aujourd_hui=debut)
+                nb_prets += 1
+            except RegleMetierError:
+                pass  # règle métier respectée (ex. limite de 3 prêts) : on passe
+        prets.marquer_retards(db, biblio)
+        print(f"OK : 22 utilisateurs, 100 auteurs, {nb_livres} livres, {nb_prets} prêts créés.")
 
 
 if __name__ == "__main__":
