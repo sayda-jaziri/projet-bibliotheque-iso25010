@@ -1,0 +1,1 @@
+{"titre": "Portabilité – application accessible (santé, en-têtes) et base PostgreSQL remplie", "commande": "curl -s http://127.0.0.1:8001/health && echo. && curl -s -I http://127.0.0.1:8001/ && docker compose -p biblio-propre exec -T db psql -U biblio -d bibliotheque < tools\\comptage.sql", "date": "26/11/2026 22:59:46", "code": 0, "duree": 0.855489, "dernieres": 0}

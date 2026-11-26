@@ -1,0 +1,1 @@
+{"titre": "Fiabilité – panne RÉELLE de PostgreSQL puis reprise (Docker), version finale", "commande": "python tools/fiabilite_docker.py --url http://127.0.0.1:8001 --projet biblio-propre", "date": "26/11/2026 23:01:26", "code": 0, "duree": 15.415351, "dernieres": 0}

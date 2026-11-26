@@ -1,0 +1,246 @@
+# Commande : radon raw app -s
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:36:03
+# Code de sortie : 0
+# Durée : 0.4 s
+
+app\config.py
+    LOC: 15
+    LLOC: 14
+    SLOC: 8
+    Comments: 1
+    Single comments: 2
+    Multi: 0
+    Blank: 5
+    - Comment Stats
+        (C % L): 7%
+        (C % S): 12%
+        (C + M % L): 7%
+app\database.py
+    LOC: 42
+    LLOC: 30
+    SLOC: 28
+    Comments: 1
+    Single comments: 2
+    Multi: 0
+    Blank: 12
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 4%
+        (C + M % L): 2%
+app\main.py
+    LOC: 135
+    LLOC: 79
+    SLOC: 90
+    Comments: 6
+    Single comments: 8
+    Multi: 3
+    Blank: 34
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 7%
+        (C + M % L): 7%
+app\models.py
+    LOC: 179
+    LLOC: 151
+    SLOC: 122
+    Comments: 2
+    Single comments: 1
+    Multi: 8
+    Blank: 48
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 6%
+app\schemas.py
+    LOC: 154
+    LLOC: 180
+    SLOC: 102
+    Comments: 7
+    Single comments: 7
+    Multi: 0
+    Blank: 45
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 7%
+        (C + M % L): 5%
+app\security.py
+    LOC: 129
+    LLOC: 95
+    SLOC: 87
+    Comments: 1
+    Single comments: 4
+    Multi: 3
+    Blank: 35
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 3%
+app\__init__.py
+    LOC: 0
+    LLOC: 0
+    SLOC: 0
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+app\routes\auth.py
+    LOC: 77
+    LLOC: 44
+    SLOC: 60
+    Comments: 3
+    Single comments: 1
+    Multi: 3
+    Blank: 13
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 5%
+        (C + M % L): 8%
+app\routes\catalogue.py
+    LOC: 197
+    LLOC: 132
+    SLOC: 156
+    Comments: 3
+    Single comments: 5
+    Multi: 0
+    Blank: 36
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 2%
+        (C + M % L): 2%
+app\routes\dashboard.py
+    LOC: 86
+    LLOC: 39
+    SLOC: 70
+    Comments: 1
+    Single comments: 2
+    Multi: 0
+    Blank: 14
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 1%
+app\routes\pages.py
+    LOC: 488
+    LLOC: 318
+    SLOC: 389
+    Comments: 11
+    Single comments: 11
+    Multi: 4
+    Blank: 84
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 3%
+        (C + M % L): 3%
+app\routes\prets.py
+    LOC: 87
+    LLOC: 55
+    SLOC: 63
+    Comments: 1
+    Single comments: 1
+    Multi: 0
+    Blank: 23
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 1%
+app\routes\utilisateurs.py
+    LOC: 79
+    LLOC: 54
+    SLOC: 62
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 15
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+app\routes\__init__.py
+    LOC: 0
+    LLOC: 0
+    SLOC: 0
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+app\services\audit.py
+    LOC: 25
+    LLOC: 9
+    SLOC: 19
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 4
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+app\services\erreurs.py
+    LOC: 22
+    LLOC: 13
+    SLOC: 8
+    Comments: 0
+    Single comments: 5
+    Multi: 0
+    Blank: 9
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+app\services\prets.py
+    LOC: 206
+    LLOC: 113
+    SLOC: 166
+    Comments: 3
+    Single comments: 3
+    Multi: 4
+    Blank: 33
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 3%
+app\services\regles.py
+    LOC: 93
+    LLOC: 53
+    SLOC: 52
+    Comments: 11
+    Single comments: 10
+    Multi: 4
+    Blank: 27
+    - Comment Stats
+        (C % L): 12%
+        (C % S): 21%
+        (C + M % L): 16%
+app\services\__init__.py
+    LOC: 0
+    LLOC: 0
+    SLOC: 0
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 2014
+    LLOC: 1379
+    SLOC: 1482
+    Comments: 51
+    Single comments: 66
+    Multi: 29
+    Blank: 437
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 3%
+        (C + M % L): 4%

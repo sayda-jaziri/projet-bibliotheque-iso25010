@@ -1,0 +1,22 @@
+# Commande : pytest tests/reliability -v -p no:cacheprovider
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:35:38
+# Code de sortie : 0
+# Durée : 6.4 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 6 items
+
+tests/reliability/test_transactions.py::test_panne_pendant_emprunt_rollback_complet PASSED [ 16%]
+tests/reliability/test_transactions.py::test_reprise_apres_panne PASSED  [ 33%]
+tests/reliability/test_transactions.py::test_erreur_inattendue_renvoie_500_generique PASSED [ 50%]
+tests/reliability/test_transactions.py::test_base_indisponible_renvoie_503 PASSED [ 66%]
+tests/reliability/test_transactions.py::test_emprunts_repetes_meme_exemplaire_un_seul_reussit PASSED [ 83%]
+tests/reliability/test_transactions.py::test_entrees_invalides_jamais_500 PASSED [100%]
+
+============================== 6 passed in 2.91s ==============================

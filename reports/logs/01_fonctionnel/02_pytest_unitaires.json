@@ -1,0 +1,1 @@
+{"titre": "Tests unitaires – règles métier RM1 à RM7 et workflow", "commande": "pytest tests/unit -v -p no:cacheprovider", "date": "26/11/2026 22:34:46", "code": 0, "duree": 3.707081, "dernieres": 70}

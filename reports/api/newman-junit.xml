@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Bibliothèque – tests API (contrat HTTP)" tests="32" time="1.452">
+  <testsuite name="01 Authentification / Accès sans token ni cookie (avant tout login) – 401" id="04b49da3-4d0f-406c-a6e5-c80e5c3f792d" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.028">
+    <testcase name="401" time="0.028" classname="01AuthentificationAccesSansTokenNiCookieAvantToutLogin401"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.028" classname="01AuthentificationAccesSansTokenNiCookieAvantToutLogin401"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.028" classname="01AuthentificationAccesSansTokenNiCookieAvantToutLogin401"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.028" classname="01AuthentificationAccesSansTokenNiCookieAvantToutLogin401"/>
+  </testsuite>
+  <testsuite name="01 Authentification / Login bibliothécaire – 200 + token" id="dc540d01-e91b-423e-afe9-ac511a76849a" timestamp="2026-11-26T21:59:50.739Z" tests="6" failures="0" errors="0" time="0.219">
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.219" classname="01AuthentificationLoginBibliothecaire200Token"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.219" classname="01AuthentificationLoginBibliothecaire200Token"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.219" classname="01AuthentificationLoginBibliothecaire200Token"/>
+    <testcase name="200 OK" time="0.219" classname="01AuthentificationLoginBibliothecaire200Token"/>
+    <testcase name="structure TokenOut" time="0.219" classname="01AuthentificationLoginBibliothecaire200Token"/>
+    <testcase name="cookie HttpOnly + SameSite" time="0.219" classname="01AuthentificationLoginBibliothecaire200Token"/>
+  </testsuite>
+  <testsuite name="01 Authentification / Login admin – 200" id="0b87ba17-70cc-494d-8599-88dab7c42241" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.201">
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.201" classname="01AuthentificationLoginAdmin200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.201" classname="01AuthentificationLoginAdmin200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.201" classname="01AuthentificationLoginAdmin200"/>
+    <testcase name="200 OK" time="0.201" classname="01AuthentificationLoginAdmin200"/>
+  </testsuite>
+  <testsuite name="01 Authentification / Login mauvais mot de passe – 401" id="5cbb1d3e-d275-4f68-81b3-e02f631aea82" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.024">
+    <testcase name="401" time="0.024" classname="01AuthentificationLoginMauvaisMotDePasse401"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.024" classname="01AuthentificationLoginMauvaisMotDePasse401"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.024" classname="01AuthentificationLoginMauvaisMotDePasse401"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.024" classname="01AuthentificationLoginMauvaisMotDePasse401"/>
+    <testcase name="message neutre" time="0.024" classname="01AuthentificationLoginMauvaisMotDePasse401"/>
+  </testsuite>
+  <testsuite name="01 Authentification / Injection SQL au login – 401" id="d3ff60e5-21d1-4faf-9d57-f6a72a669d59" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.027">
+    <testcase name="401" time="0.027" classname="01AuthentificationInjectionSqlAuLogin401"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.027" classname="01AuthentificationInjectionSqlAuLogin401"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.027" classname="01AuthentificationInjectionSqlAuLogin401"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.027" classname="01AuthentificationInjectionSqlAuLogin401"/>
+  </testsuite>
+  <testsuite name="01 Authentification / Me – 200" id="b0b18bd5-5e6f-4682-8b18-9c0405d87ec5" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.013">
+    <testcase name="200" time="0.013" classname="01AuthentificationMe200"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.013" classname="01AuthentificationMe200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.013" classname="01AuthentificationMe200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.013" classname="01AuthentificationMe200"/>
+    <testcase name="structure UtilisateurOut" time="0.013" classname="01AuthentificationMe200"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Recherche paginée – 200" id="b7b9d917-3542-46a2-abcd-ffe3152cb128" timestamp="2026-11-26T21:59:50.739Z" tests="7" failures="0" errors="0" time="0.030">
+    <testcase name="200" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+    <testcase name="structure PageLivres" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+    <testcase name="pagination respectée" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+    <testcase name="structure LivreOut" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationRecherchePaginee200"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Taille de page hors limite – 422" id="5be3f5a5-99fc-42ba-a529-8b5d7991e918" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="422" time="0.011" classname="02CatalogueCrudRecherchePaginationValidationTailleDePageHorsLimite422"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.011" classname="02CatalogueCrudRecherchePaginationValidationTailleDePageHorsLimite422"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.011" classname="02CatalogueCrudRecherchePaginationValidationTailleDePageHorsLimite422"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.011" classname="02CatalogueCrudRecherchePaginationValidationTailleDePageHorsLimite422"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Injection SQL dans la recherche – 200, 0 résultat" id="0c154025-6484-4663-b13d-8ae197e9569f" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.027">
+    <testcase name="200" time="0.027" classname="02CatalogueCrudRecherchePaginationValidationInjectionSqlDansLaRecherche2000Resultat"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.027" classname="02CatalogueCrudRecherchePaginationValidationInjectionSqlDansLaRecherche2000Resultat"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.027" classname="02CatalogueCrudRecherchePaginationValidationInjectionSqlDansLaRecherche2000Resultat"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.027" classname="02CatalogueCrudRecherchePaginationValidationInjectionSqlDansLaRecherche2000Resultat"/>
+    <testcase name="aucun résultat" time="0.027" classname="02CatalogueCrudRecherchePaginationValidationInjectionSqlDansLaRecherche2000Resultat"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Créer un auteur – 201" id="49defcd1-90c0-4b8e-814b-d354ba44d003" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.030">
+    <testcase name="201" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationCreerUnAuteur201"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationCreerUnAuteur201"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationCreerUnAuteur201"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.030" classname="02CatalogueCrudRecherchePaginationValidationCreerUnAuteur201"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Créer un livre – 201" id="e6666153-2f61-4d8b-9448-949b2f9b532f" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.034">
+    <testcase name="201" time="0.034" classname="02CatalogueCrudRecherchePaginationValidationCreerUnLivre201"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.034" classname="02CatalogueCrudRecherchePaginationValidationCreerUnLivre201"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.034" classname="02CatalogueCrudRecherchePaginationValidationCreerUnLivre201"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.034" classname="02CatalogueCrudRecherchePaginationValidationCreerUnLivre201"/>
+    <testcase name="auteur lié (N-N)" time="0.034" classname="02CatalogueCrudRecherchePaginationValidationCreerUnLivre201"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / RM6 – ISBN dupliqué – 409" id="0df09737-23f8-479d-9b4b-0f71551a34c3" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.014">
+    <testcase name="409" time="0.014" classname="02CatalogueCrudRecherchePaginationValidationRm6IsbnDuplique409"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.014" classname="02CatalogueCrudRecherchePaginationValidationRm6IsbnDuplique409"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.014" classname="02CatalogueCrudRecherchePaginationValidationRm6IsbnDuplique409"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.014" classname="02CatalogueCrudRecherchePaginationValidationRm6IsbnDuplique409"/>
+    <testcase name="code RM6" time="0.014" classname="02CatalogueCrudRecherchePaginationValidationRm6IsbnDuplique409"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Validation – corps invalide – 422" id="14f112f5-a84f-49a2-8a9f-f26ad38fc754" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.020">
+    <testcase name="422" time="0.020" classname="02CatalogueCrudRecherchePaginationValidationValidationCorpsInvalide422"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.020" classname="02CatalogueCrudRecherchePaginationValidationValidationCorpsInvalide422"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.020" classname="02CatalogueCrudRecherchePaginationValidationValidationCorpsInvalide422"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.020" classname="02CatalogueCrudRecherchePaginationValidationValidationCorpsInvalide422"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Modifier le livre – 200" id="8ff899e1-1fab-4546-9838-8de25deb02e8" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.036">
+    <testcase name="200" time="0.036" classname="02CatalogueCrudRecherchePaginationValidationModifierLeLivre200"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.036" classname="02CatalogueCrudRecherchePaginationValidationModifierLeLivre200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.036" classname="02CatalogueCrudRecherchePaginationValidationModifierLeLivre200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.036" classname="02CatalogueCrudRecherchePaginationValidationModifierLeLivre200"/>
+    <testcase name="titre modifié" time="0.036" classname="02CatalogueCrudRecherchePaginationValidationModifierLeLivre200"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Ajouter un exemplaire – 201" id="93130fd1-3167-4f1f-b449-0bf96a38fc4b" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.029">
+    <testcase name="201" time="0.029" classname="02CatalogueCrudRecherchePaginationValidationAjouterUnExemplaire201"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.029" classname="02CatalogueCrudRecherchePaginationValidationAjouterUnExemplaire201"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.029" classname="02CatalogueCrudRecherchePaginationValidationAjouterUnExemplaire201"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.029" classname="02CatalogueCrudRecherchePaginationValidationAjouterUnExemplaire201"/>
+    <testcase name="disponible" time="0.029" classname="02CatalogueCrudRecherchePaginationValidationAjouterUnExemplaire201"/>
+  </testsuite>
+  <testsuite name="02 Catalogue (CRUD, recherche, pagination, validation) / Livre inexistant – 404" id="dbdbeffb-2fac-4225-b152-cb0eb76fc933" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.013">
+    <testcase name="404" time="0.013" classname="02CatalogueCrudRecherchePaginationValidationLivreInexistant404"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.013" classname="02CatalogueCrudRecherchePaginationValidationLivreInexistant404"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.013" classname="02CatalogueCrudRecherchePaginationValidationLivreInexistant404"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.013" classname="02CatalogueCrudRecherchePaginationValidationLivreInexistant404"/>
+  </testsuite>
+  <testsuite name="03 Utilisateurs et rôles / Admin crée un adhérent – 201" id="561faacf-f89a-4082-98de-668ee120c129" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.218">
+    <testcase name="201" time="0.218" classname="03UtilisateursEtRolesAdminCreeUnAdherent201"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.218" classname="03UtilisateursEtRolesAdminCreeUnAdherent201"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.218" classname="03UtilisateursEtRolesAdminCreeUnAdherent201"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.218" classname="03UtilisateursEtRolesAdminCreeUnAdherent201"/>
+    <testcase name="rôle ADHERENT" time="0.218" classname="03UtilisateursEtRolesAdminCreeUnAdherent201"/>
+  </testsuite>
+  <testsuite name="03 Utilisateurs et rôles / Login du nouvel adhérent – 200" id="02ba269e-5eea-4eb4-a58a-d038ae3f9988" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.213">
+    <testcase name="200" time="0.213" classname="03UtilisateursEtRolesLoginDuNouvelAdherent200"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.213" classname="03UtilisateursEtRolesLoginDuNouvelAdherent200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.213" classname="03UtilisateursEtRolesLoginDuNouvelAdherent200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.213" classname="03UtilisateursEtRolesLoginDuNouvelAdherent200"/>
+  </testsuite>
+  <testsuite name="03 Utilisateurs et rôles / Adhérent crée un livre – 403" id="d1069d9b-e6b7-4f9a-91f4-e172559e5ced" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="403" time="0.014" classname="03UtilisateursEtRolesAdherentCreeUnLivre403"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.014" classname="03UtilisateursEtRolesAdherentCreeUnLivre403"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.014" classname="03UtilisateursEtRolesAdherentCreeUnLivre403"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.014" classname="03UtilisateursEtRolesAdherentCreeUnLivre403"/>
+  </testsuite>
+  <testsuite name="03 Utilisateurs et rôles / Adhérent consulte le tableau de bord – 403" id="64a19e2c-566b-4c2b-8e97-4f36483651e7" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="403" time="0.012" classname="03UtilisateursEtRolesAdherentConsulteLeTableauDeBord403"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.012" classname="03UtilisateursEtRolesAdherentConsulteLeTableauDeBord403"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.012" classname="03UtilisateursEtRolesAdherentConsulteLeTableauDeBord403"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.012" classname="03UtilisateursEtRolesAdherentConsulteLeTableauDeBord403"/>
+  </testsuite>
+  <testsuite name="03 Utilisateurs et rôles / Bibliothécaire liste les utilisateurs – 403" id="d66baded-3c86-4cce-bbf0-0d69cd533a6f" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="403" time="0.012" classname="03UtilisateursEtRolesBibliothecaireListeLesUtilisateurs403"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.012" classname="03UtilisateursEtRolesBibliothecaireListeLesUtilisateurs403"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.012" classname="03UtilisateursEtRolesBibliothecaireListeLesUtilisateurs403"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.012" classname="03UtilisateursEtRolesBibliothecaireListeLesUtilisateurs403"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / Créer un prêt – 201 EN_COURS" id="9896dcb4-a493-4185-a9b1-755b737c7267" timestamp="2026-11-26T21:59:50.739Z" tests="6" failures="0" errors="0" time="0.041">
+    <testcase name="201" time="0.041" classname="04WorkflowDuPretCreerUnPret201EnCours"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.041" classname="04WorkflowDuPretCreerUnPret201EnCours"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.041" classname="04WorkflowDuPretCreerUnPret201EnCours"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.041" classname="04WorkflowDuPretCreerUnPret201EnCours"/>
+    <testcase name="statut EN_COURS" time="0.041" classname="04WorkflowDuPretCreerUnPret201EnCours"/>
+    <testcase name="RM2 : 14 jours" time="0.041" classname="04WorkflowDuPretCreerUnPret201EnCours"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / RM5 – exemplaire déjà prêté – 409" id="d1a84830-b6fa-40b4-843b-146262333c1b" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.022">
+    <testcase name="409" time="0.022" classname="04WorkflowDuPretRm5ExemplaireDejaPrete409"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.022" classname="04WorkflowDuPretRm5ExemplaireDejaPrete409"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.022" classname="04WorkflowDuPretRm5ExemplaireDejaPrete409"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.022" classname="04WorkflowDuPretRm5ExemplaireDejaPrete409"/>
+    <testcase name="code RM5" time="0.022" classname="04WorkflowDuPretRm5ExemplaireDejaPrete409"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / WF1 – clôture directe interdite – 409" id="e804162e-0860-4dcd-aa43-e26a1e526fcd" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.014">
+    <testcase name="409" time="0.014" classname="04WorkflowDuPretWf1ClotureDirecteInterdite409"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.014" classname="04WorkflowDuPretWf1ClotureDirecteInterdite409"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.014" classname="04WorkflowDuPretWf1ClotureDirecteInterdite409"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.014" classname="04WorkflowDuPretWf1ClotureDirecteInterdite409"/>
+    <testcase name="code WF1" time="0.014" classname="04WorkflowDuPretWf1ClotureDirecteInterdite409"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / Adhérent voit son prêt – 200" id="de0b3555-83ef-494d-91e8-650616d00c3d" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.015">
+    <testcase name="200" time="0.015" classname="04WorkflowDuPretAdherentVoitSonPret200"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.015" classname="04WorkflowDuPretAdherentVoitSonPret200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.015" classname="04WorkflowDuPretAdherentVoitSonPret200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.015" classname="04WorkflowDuPretAdherentVoitSonPret200"/>
+    <testcase name="uniquement ses prêts" time="0.015" classname="04WorkflowDuPretAdherentVoitSonPret200"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / Retour – 200 RENDU" id="4703f1e8-bf2c-4bcc-9285-eb1481db6dc1" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.020">
+    <testcase name="200" time="0.020" classname="04WorkflowDuPretRetour200Rendu"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.020" classname="04WorkflowDuPretRetour200Rendu"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.020" classname="04WorkflowDuPretRetour200Rendu"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.020" classname="04WorkflowDuPretRetour200Rendu"/>
+    <testcase name="statut RENDU, sans pénalité" time="0.020" classname="04WorkflowDuPretRetour200Rendu"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / Clôture – 200 CLOTURE" id="8995f7a1-10bc-40b9-86e0-8c8d2b6a999b" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.024">
+    <testcase name="200" time="0.024" classname="04WorkflowDuPretCloture200Cloture"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.024" classname="04WorkflowDuPretCloture200Cloture"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.024" classname="04WorkflowDuPretCloture200Cloture"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.024" classname="04WorkflowDuPretCloture200Cloture"/>
+    <testcase name="statut CLOTURE" time="0.024" classname="04WorkflowDuPretCloture200Cloture"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / Supprimer un livre avec historique – 409" id="03649e84-8093-45cb-89ed-2ecfb13fbd18" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.014">
+    <testcase name="409" time="0.014" classname="04WorkflowDuPretSupprimerUnLivreAvecHistorique409"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.014" classname="04WorkflowDuPretSupprimerUnLivreAvecHistorique409"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.014" classname="04WorkflowDuPretSupprimerUnLivreAvecHistorique409"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.014" classname="04WorkflowDuPretSupprimerUnLivreAvecHistorique409"/>
+    <testcase name="code INT1" time="0.014" classname="04WorkflowDuPretSupprimerUnLivreAvecHistorique409"/>
+  </testsuite>
+  <testsuite name="04 Workflow du prêt / Identifiant non entier – 422" id="9bbe4165-c13e-4cc8-a52a-a6a4081a1025" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="422" time="0.014" classname="04WorkflowDuPretIdentifiantNonEntier422"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.014" classname="04WorkflowDuPretIdentifiantNonEntier422"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.014" classname="04WorkflowDuPretIdentifiantNonEntier422"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.014" classname="04WorkflowDuPretIdentifiantNonEntier422"/>
+  </testsuite>
+  <testsuite name="05 Tableau de bord et audit / Tableau de bord – 200" id="5a691ac7-c315-47e8-aa62-7d3c5b94e423" timestamp="2026-11-26T21:59:50.739Z" tests="6" failures="0" errors="0" time="0.037">
+    <testcase name="200" time="0.037" classname="05TableauDeBordEtAuditTableauDeBord200"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.037" classname="05TableauDeBordEtAuditTableauDeBord200"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.037" classname="05TableauDeBordEtAuditTableauDeBord200"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.037" classname="05TableauDeBordEtAuditTableauDeBord200"/>
+    <testcase name="structure DashboardOut" time="0.037" classname="05TableauDeBordEtAuditTableauDeBord200"/>
+    <testcase name="filtre catégorie : 1 prêt Test" time="0.037" classname="05TableauDeBordEtAuditTableauDeBord200"/>
+  </testsuite>
+  <testsuite name="05 Tableau de bord et audit / Audit – admin – 200 et action tracée" id="f43cbb8c-5b0f-4205-885a-0567daf4266b" timestamp="2026-11-26T21:59:50.739Z" tests="5" failures="0" errors="0" time="0.014">
+    <testcase name="200" time="0.014" classname="05TableauDeBordEtAuditAuditAdmin200EtActionTracee"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.014" classname="05TableauDeBordEtAuditAuditAdmin200EtActionTracee"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.014" classname="05TableauDeBordEtAuditAuditAdmin200EtActionTracee"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.014" classname="05TableauDeBordEtAuditAuditAdmin200EtActionTracee"/>
+    <testcase name="clôture tracée" time="0.014" classname="05TableauDeBordEtAuditAuditAdmin200EtActionTracee"/>
+  </testsuite>
+  <testsuite name="05 Tableau de bord et audit / Audit – bibliothécaire – 403" id="fbd4fa54-9ddc-4bdf-a307-db0d4b4f36f5" timestamp="2026-11-26T21:59:50.739Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="403" time="0.012" classname="05TableauDeBordEtAuditAuditBibliothecaire403"/>
+    <testcase name="[global] temps de réponse &lt; 500 ms" time="0.012" classname="05TableauDeBordEtAuditAuditBibliothecaire403"/>
+    <testcase name="[global] en-têtes de sécurité présents" time="0.012" classname="05TableauDeBordEtAuditAuditBibliothecaire403"/>
+    <testcase name="[global] pas d'en-tête Server" time="0.012" classname="05TableauDeBordEtAuditAuditBibliothecaire403"/>
+  </testsuite>
+</testsuites>

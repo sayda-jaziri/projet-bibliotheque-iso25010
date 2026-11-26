@@ -1,0 +1,59 @@
+# Commande : pytest tests/unit -v -p no:cacheprovider
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:34:46
+# Code de sortie : 0
+# Durée : 3.7 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 43 items
+
+tests/unit/test_regles.py::test_RM1_limite_trois_prets[0-True] PASSED    [  2%]
+tests/unit/test_regles.py::test_RM1_limite_trois_prets[2-True] PASSED    [  4%]
+tests/unit/test_regles.py::test_RM1_limite_trois_prets[3-False] PASSED   [  6%]
+tests/unit/test_regles.py::test_RM1_limite_trois_prets[4-False] PASSED   [  9%]
+tests/unit/test_regles.py::test_RM1_valeur_negative_invalide PASSED      [ 11%]
+tests/unit/test_regles.py::test_RM1_verifier_emprunt_leve_RM1 PASSED     [ 13%]
+tests/unit/test_regles.py::test_RM2_date_retour_prevue_14_jours PASSED   [ 16%]
+tests/unit/test_regles.py::test_RM2_est_en_retard_limites[aujourd_hui0-False] PASSED [ 18%]
+tests/unit/test_regles.py::test_RM2_est_en_retard_limites[aujourd_hui1-False] PASSED [ 20%]
+tests/unit/test_regles.py::test_RM2_est_en_retard_limites[aujourd_hui2-True] PASSED [ 23%]
+tests/unit/test_regles.py::test_RM2_jours_de_retard_jamais_negatif PASSED [ 25%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[0-0.0] PASSED    [ 27%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[1-0.5] PASSED    [ 30%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[10-5.0] PASSED   [ 32%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[39-19.5] PASSED  [ 34%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[40-20.0] PASSED  [ 37%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[41-20.0] PASSED  [ 39%]
+tests/unit/test_regles.py::test_RM3_penalite_et_plafond[365-20.0] PASSED [ 41%]
+tests/unit/test_regles.py::test_RM3_jours_negatifs_invalide PASSED       [ 44%]
+tests/unit/test_regles.py::test_RM4_penalite_impayee_bloque_emprunt[0-True] PASSED [ 46%]
+tests/unit/test_regles.py::test_RM4_penalite_impayee_bloque_emprunt[0.5-False] PASSED [ 48%]
+tests/unit/test_regles.py::test_RM4_penalite_impayee_bloque_emprunt[20-False] PASSED [ 51%]
+tests/unit/test_regles.py::test_RM4_verifier_emprunt_leve_RM4 PASSED     [ 53%]
+tests/unit/test_regles.py::test_RM5_exemplaire_deja_prete PASSED         [ 55%]
+tests/unit/test_regles.py::test_emprunt_valide_ne_leve_rien PASSED       [ 58%]
+tests/unit/test_regles.py::test_RM6_isbn13_valide[9782070360024-True] PASSED [ 60%]
+tests/unit/test_regles.py::test_RM6_isbn13_valide[978-2-07-036002-4-True] PASSED [ 62%]
+tests/unit/test_regles.py::test_RM6_isbn13_valide[9782070360025-False] PASSED [ 65%]
+tests/unit/test_regles.py::test_RM6_isbn13_valide[978207036002-False] PASSED [ 67%]
+tests/unit/test_regles.py::test_RM6_isbn13_valide[97820703600AB-False] PASSED [ 69%]
+tests/unit/test_regles.py::test_RM6_isbn13_valide[-False] PASSED         [ 72%]
+tests/unit/test_regles.py::test_RM6_cle_isbn13_entree_invalide PASSED    [ 74%]
+tests/unit/test_regles.py::test_RM7_reservation_refusee_si_exemplaire_disponible PASSED [ 76%]
+tests/unit/test_regles.py::test_RM7_reservation_acceptee_si_aucun_disponible PASSED [ 79%]
+tests/unit/test_regles.py::test_WF1_transitions_autorisees[EN_COURS-RENDU] PASSED [ 81%]
+tests/unit/test_regles.py::test_WF1_transitions_autorisees[EN_COURS-EN_RETARD] PASSED [ 83%]
+tests/unit/test_regles.py::test_WF1_transitions_autorisees[EN_RETARD-RENDU] PASSED [ 86%]
+tests/unit/test_regles.py::test_WF1_transitions_autorisees[RENDU-CLOTURE] PASSED [ 88%]
+tests/unit/test_regles.py::test_WF1_transitions_interdites[EN_COURS-CLOTURE] PASSED [ 90%]
+tests/unit/test_regles.py::test_WF1_transitions_interdites[RENDU-EN_COURS] PASSED [ 93%]
+tests/unit/test_regles.py::test_WF1_transitions_interdites[RENDU-RENDU] PASSED [ 95%]
+tests/unit/test_regles.py::test_WF1_transitions_interdites[CLOTURE-EN_COURS] PASSED [ 97%]
+tests/unit/test_regles.py::test_WF1_transitions_interdites[EN_RETARD-EN_COURS] PASSED [100%]
+
+============================= 43 passed in 0.34s ==============================

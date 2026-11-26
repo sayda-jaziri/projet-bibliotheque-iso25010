@@ -1,0 +1,1 @@
+{"titre": "Compatibilité – diagnostic : le Firefox de Playwright ne peut pas démarrer sur ce poste", "commande": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\diag_firefox.ps1", "date": "26/11/2026 22:30:11", "code": 0, "duree": 0.785924, "dernieres": 0}

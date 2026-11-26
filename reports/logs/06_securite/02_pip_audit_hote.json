@@ -1,0 +1,1 @@
+{"titre": "SCA – pip-audit sur le poste Windows", "commande": "pip-audit -r requirements.txt", "date": "26/11/2026 20:56:31", "code": 1, "duree": 25.569826, "dernieres": 25}

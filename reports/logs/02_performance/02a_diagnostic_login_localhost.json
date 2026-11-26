@@ -1,0 +1,1 @@
+{"titre": "Performance – diagnostic du login (bcrypt) : séquentiel vs concurrent", "commande": "python tools/mesure_login.py --url http://localhost:8001", "date": "26/11/2026 21:37:12", "code": 0, "duree": 32.335517, "dernieres": 0}

@@ -1,0 +1,1 @@
+{"titre": "Portabilité – construction de l'image finale depuis zéro (--no-cache)", "commande": "docker compose -p biblio-propre build --no-cache", "date": "26/11/2026 22:57:44", "code": 0, "duree": 88.780705, "dernieres": 40}

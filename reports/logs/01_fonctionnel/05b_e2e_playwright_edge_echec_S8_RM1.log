@@ -1,0 +1,113 @@
+# Commande : pytest tests/e2e/test_parcours.py -m e2e --browser-channel msedge -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-msedge.xml --html=reports/e2e/e2e-msedge.html --self-contained-html
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 21:29:12
+# Code de sortie : 1
+# Durée : 25.3 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 9 items
+
+tests/e2e/test_parcours.py::test_S0_navigateur_reellement_utilise[chromium] 
+NAVIGATEUR : canal=msedge version=158.0.4370.33
+USER-AGENT : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+PASSED
+tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[chromium] PASSED
+tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[chromium] PASSED
+tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[chromium] PASSED
+tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[chromium] PASSED
+tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[chromium] PASSED
+tests/e2e/test_parcours.py::test_S7_mauvais_mot_de_passe[chromium] PASSED
+tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium] FAILED
+tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[chromium] PASSED
+
+================================== FAILURES ===================================
+__________ test_S8_adherent_reserve_un_livre_indisponible[chromium] ___________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=C:\Users\sayda\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe> version=158.0.4370.33>
+capture = <function capture.<locals>._capturer at 0x0000021776368880>
+
+    def test_S8_adherent_reserve_un_livre_indisponible(browser, capture):
+        # Le bibliothécaire crée un livre à 1 exemplaire et le prête à l'adhérent 19
+        ctx_b = browser.new_context(viewport={"width": 1366, "height": 800})
+        pb = ctx_b.new_page()
+        se_connecter(pb, *BIBLIO)
+        pb.goto(f"{BASE_URL}/livres/nouveau")
+        pb.get_by_label("ISBN-13").fill(isbn_unique())
+        titre = f"Livre très demandé {isbn_unique()[-6:]}"  # unique : le test peut être rejoué
+        pb.get_by_label("Titre").fill(titre)
+        pb.get_by_label("Catégorie").fill("Roman")
+        pb.get_by_role("button", name="Créer le livre").click()
+        url_livre = pb.url.split("?")[0]
+        code = f"EX-RES-{isbn_unique()[-6:]}"
+        pb.get_by_label("Nouvel exemplaire (code)").fill(code)
+        pb.get_by_role("button", name="Ajouter").click()
+        pb.get_by_label(f"Adhérent pour l'exemplaire {code}").select_option(label="Adhérent 19 (adh19@biblio.tn)")
+        pb.get_by_role("button", name="Prêter").click()
+        ctx_b.close()
+    
+        # L'adhérent 1 voit le livre indisponible et le réserve (RM7)
+        ctx_a = browser.new_context(viewport={"width": 1366, "height": 800})
+        pa = ctx_a.new_page()
+        se_connecter(pa, *ADHERENT)
+        pa.goto(url_livre)
+>       expect(pa.get_by_text("Aucun exemplaire disponible")).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: element(s) not found 
+E       Call log:
+E         - Expect "to_be_visible" get_by_text("Aucun exemplaire disponible") with timeout 5000ms
+E         - waiting for get_by_text("Aucun exemplaire disponible")
+E       
+E       Aria snapshot:
+E       - banner:
+E         - navigation "Navigation principale":
+E           - link "Bibliothèque":
+E             - /url: /
+E           - link "Catalogue":
+E             - /url: /catalogue
+E           - link "Mes prêts":
+E             - /url: /prets
+E           - link "Réservations":
+E             - /url: /reservations
+E           - text: Adhérent 1 · adherent
+E           - link "Se déconnecter":
+E             - /url: /deconnexion
+E       - main:
+E         - paragraph:
+E           - link "← Retour au catalogue":
+E             - /url: /catalogue
+E         - heading "Livre très demandé 353001" [level=1]
+E         - term: Auteur(s)
+E         - definition: —
+E         - term: ISBN
+E         - definition: "9794338683004"
+E         - term: Catégorie
+E         - definition: Roman
+E         - term: Année
+E         - definition: —
+E         - term: Disponibilité
+E         - definition: 1 / 1 disponible(s)
+E         - paragraph: "Un exemplaire est disponible : présentez-vous au comptoir pour l'emprunter."
+E         - heading "Exemplaires" [level=2]
+E         - table "Exemplaires du livre":
+E           - caption: Exemplaires du livre
+E           - rowgroup:
+E             - row "Code État":
+E               - columnheader "Code"
+E               - columnheader "État"
+E           - rowgroup:
+E             - row "EX-RES-914008 Disponible":
+E               - cell "EX-RES-914008"
+E               - cell "Disponible"
+
+tests\e2e\test_parcours.py:151: AssertionError
+- generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-msedge.xml -
+- Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-msedge.html -
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium]
+======================== 1 failed, 8 passed in 23.18s =========================

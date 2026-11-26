@@ -1,0 +1,76 @@
+# Commande : pytest tests/e2e/test_parcours.py -m e2e --browser-channel msedge -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-msedge.xml --html=reports/e2e/e2e-msedge.html --self-contained-html
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 21:28:08
+# Code de sortie : 1
+# Durée : 19.4 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 9 items
+
+tests/e2e/test_parcours.py::test_S0_navigateur_reellement_utilise[chromium] 
+NAVIGATEUR : canal=msedge version=158.0.4370.33
+USER-AGENT : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+PASSED
+tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[chromium] PASSED
+tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[chromium] PASSED
+tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[chromium] PASSED
+tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[chromium] PASSED
+tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[chromium] PASSED
+tests/e2e/test_parcours.py::test_S7_mauvais_mot_de_passe[chromium] PASSED
+tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium] FAILED
+tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[chromium] PASSED
+
+================================== FAILURES ===================================
+__________ test_S8_adherent_reserve_un_livre_indisponible[chromium] ___________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=C:\Users\sayda\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe> version=158.0.4370.33>
+capture = <function capture.<locals>._capturer at 0x00000128975580F0>
+
+    def test_S8_adherent_reserve_un_livre_indisponible(browser, capture):
+        # Le bibliothécaire crée un livre à 1 exemplaire et le prête à l'adhérent 19
+        ctx_b = browser.new_context(viewport={"width": 1366, "height": 800})
+        pb = ctx_b.new_page()
+        se_connecter(pb, *BIBLIO)
+        pb.goto(f"{BASE_URL}/livres/nouveau")
+        pb.get_by_label("ISBN-13").fill(isbn_unique())
+        pb.get_by_label("Titre").fill("Livre très demandé")
+        pb.get_by_label("Catégorie").fill("Roman")
+        pb.get_by_role("button", name="Créer le livre").click()
+        url_livre = pb.url.split("?")[0]
+        code = f"EX-RES-{isbn_unique()[-6:]}"
+        pb.get_by_label("Nouvel exemplaire (code)").fill(code)
+        pb.get_by_role("button", name="Ajouter").click()
+        pb.get_by_label(f"Adhérent pour l'exemplaire {code}").select_option(label="Adhérent 19 (adh19@biblio.tn)")
+        pb.get_by_role("button", name="Prêter").click()
+        ctx_b.close()
+    
+        # L'adhérent 1 voit le livre indisponible et le réserve (RM7)
+        ctx_a = browser.new_context(viewport={"width": 1366, "height": 800})
+        pa = ctx_a.new_page()
+        se_connecter(pa, *ADHERENT)
+        pa.goto(url_livre)
+        expect(pa.get_by_text("Aucun exemplaire disponible")).to_be_visible()
+        pa.get_by_role("button", name="Réserver ce livre").click()
+        expect(pa.get_by_role("status")).to_have_text("Réservation enregistrée.")
+>       expect(pa.locator("tr", has_text="Livre très demandé")).to_contain_text("EN_ATTENTE")
+E       AssertionError: Locator expected to contain text 'EN_ATTENTE'
+E       Actual value: None
+E       Error: strict mode violation: locator("tr").filter(has_text="Livre très demandé") resolved to 2 elements:
+E           1) <tr>…</tr> aka get_by_role("row", name="2 Livre très demandé 26/11/")
+E           2) <tr>…</tr> aka get_by_role("row", name="1 Livre très demandé 26/11/")
+E        
+E       Call log:
+E         - Expect "to_contain_text" locator("tr").filter(has_text="Livre très demandé") with timeout 5000ms
+E         - waiting for locator("tr").filter(has_text="Livre très demandé")
+
+tests\e2e\test_parcours.py:153: AssertionError
+- generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-msedge.xml -
+- Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-msedge.html -
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium]
+======================== 1 failed, 8 passed in 17.29s =========================

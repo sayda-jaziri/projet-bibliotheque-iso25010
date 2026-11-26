@@ -1,0 +1,25 @@
+# Commande : python tools/fiabilite_docker.py --url http://127.0.0.1:8001 --projet biblio-propre
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 23:01:26
+# Code de sortie : 0
+# Durée : 15.4 s
+
+1. Donnée témoin
+  [PASS] livre témoin créé -> HTTP 201, isbn=9798910779000
+2. Panne : arrêt de PostgreSQL
+   $ docker compose stop db ->  Container biblio-propre-db-1 Stopped
+  [PASS] API répond 503 (pas de crash) -> HTTP 503 {"detail":"Service temporairement indisponible"}
+  [PASS] aucune trace technique
+  [PASS] en-tête Retry-After présent
+  [PASS] processus applicatif toujours vivant (/health) -> HTTP 200
+  [PASS] conteneur app toujours « Up » -> Up 2 minutes
+3. Reprise : redémarrage de PostgreSQL
+   $ docker compose start db ->  Container biblio-propre-db-1 Started
+  [PASS] reconnexion automatique à la base -> HTTP 200 après 0 s
+  [PASS] donnée témoin conservée (aucune perte)
+4. Redémarrage du conteneur applicatif
+   $ docker compose restart app ->  Container biblio-propre-app-1 Started
+  [PASS] application de nouveau disponible -> en 3 s
+  [PASS] connexion + donnée témoin après redémarrage -> HTTP 200
+
+RÉSULTAT GLOBAL : RÉUSSI

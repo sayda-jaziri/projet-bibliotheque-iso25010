@@ -1,0 +1,19 @@
+# Commande : python tools/resume_axe.py
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 23:01:25
+# Code de sortie : 0
+# Durée : 0.1 s
+
+Page                  critical   serious  moderate   minor   règles
+accueil                      0         0         0       0   —
+audit                        0         0         0       0   —
+catalogue                    0         0         0       0   —
+connexion                    0         0         0       0   —
+fiche_livre                  0         0         0       0   —
+formulaire_livre             0         0         0       0   —
+prets                        0         0         0       0   —
+reservations                 0         0         0       0   —
+tableau_de_bord              0         0         0       0   —
+utilisateurs                 0         0         0       0   —
+----------------------------------------------------------------------
+TOTAL                        0         0         0       0

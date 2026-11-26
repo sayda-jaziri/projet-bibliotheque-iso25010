@@ -1,0 +1,1 @@
+{"titre": "Performance – mesure du login (bcrypt) avec 127.0.0.1 : séquentiel vs concurrent", "commande": "python tools/mesure_login.py --url http://127.0.0.1:8001", "date": "26/11/2026 23:03:48", "code": 0, "duree": 3.912626, "dernieres": 0}

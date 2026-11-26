@@ -1,0 +1,30 @@
+# Commande : pytest tests/e2e/test_parcours.py -m e2e --browser-channel msedge -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-msedge.xml --html=reports/e2e/e2e-msedge.html --self-contained-html
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:59:56
+# Code de sortie : 0
+# Durée : 23.6 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 9 items
+
+tests/e2e/test_parcours.py::test_S0_navigateur_reellement_utilise[chromium] 
+NAVIGATEUR : moteur=chromium canal=msedge version=158.0.4370.33
+USER-AGENT : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+PASSED
+tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[chromium] PASSED
+tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[chromium] PASSED
+tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[chromium] PASSED
+tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[chromium] PASSED
+tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[chromium] PASSED
+tests/e2e/test_parcours.py::test_S7_mauvais_mot_de_passe[chromium] PASSED
+tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium] PASSED
+tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[chromium] PASSED
+
+- generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-msedge.xml -
+- Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-msedge.html -
+============================= 9 passed in 21.04s ==============================

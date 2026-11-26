@@ -1,0 +1,1 @@
+{"titre": "DAST – OWASP ZAP API scan (définition OpenAPI, 34 opérations), authentifié admin", "commande": "tools\\zap_scans.cmd api zap_api", "date": "26/11/2026 22:54:30", "code": 0, "duree": 33.198914, "dernieres": 45}

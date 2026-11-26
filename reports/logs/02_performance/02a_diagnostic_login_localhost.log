@@ -1,0 +1,10 @@
+# Commande : python tools/mesure_login.py --url http://localhost:8001
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 21:37:12
+# Code de sortie : 0
+# Durée : 32.3 s
+
+Login séquentiel (1 à la fois)         n=10  min=   2242 ms  médiane=   2260 ms  max=   2290 ms
+Login concurrent (5 simultanés)        n=5   min=   2274 ms  médiane=   2280 ms  max=   2299 ms
+Login concurrent (20 simultanés)       n=20  min=   2339 ms  médiane=   2520 ms  max=   2593 ms
+Référence : GET /health = 2050 ms

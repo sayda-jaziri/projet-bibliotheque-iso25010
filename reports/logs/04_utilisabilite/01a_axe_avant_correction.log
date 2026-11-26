@@ -1,0 +1,27 @@
+# Commande : pytest tests/e2e/test_accessibilite.py -m e2e --browser-channel msedge -v -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/accessibilite/junit-axe.xml
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 21:31:24
+# Code de sortie : 0
+# Durée : 23.3 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 10 items
+
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-accueil] PASSED [ 10%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-connexion] PASSED [ 20%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-tableau_de_bord] PASSED [ 30%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-catalogue] PASSED [ 40%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-fiche_livre] PASSED [ 50%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-formulaire_livre] PASSED [ 60%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-prets] PASSED [ 70%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-reservations] PASSED [ 80%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-utilisateurs] PASSED [ 90%]
+tests/e2e/test_accessibilite.py::test_axe_aucune_violation_grave[chromium-audit] PASSED [100%]
+
+- generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\accessibilite\junit-axe.xml -
+============================= 10 passed in 21.07s =============================

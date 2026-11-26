@@ -1,0 +1,1 @@
+{"titre": "Facilité d'utilisation – audit d'accessibilité axe-core (WCAG 2.x), 10 pages, Edge", "commande": "pytest tests/e2e/test_accessibilite.py -m e2e --browser-channel msedge -v -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/accessibilite/junit-axe.xml", "date": "26/11/2026 21:31:24", "code": 0, "duree": 23.291109, "dernieres": 30}

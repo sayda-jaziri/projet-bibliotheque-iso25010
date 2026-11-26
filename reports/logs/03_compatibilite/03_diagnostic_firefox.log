@@ -1,0 +1,9 @@
+# Commande : powershell -NoProfile -ExecutionPolicy Bypass -File tools\diag_firefox.ps1
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:30:11
+# Code de sortie : 0
+# Durée : 0.8 s
+
+Executable : C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe (1139712 octets)
+Windows    : Microsoft Windows 11 Famille build 26300
+Lancement direct : ECHEC -> Impossible d’exécuter cette commande en raison de l’erreur : L’application n’a pas pu démarrer car sa configuration côte-à-côte est incorrecte. Pour plus d’informations, consultez le journal des événements des applications ou utilisez l’outil de ligne de commande sxstrace.exe.

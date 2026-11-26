@@ -1,0 +1,1 @@
+{"titre": "SAST – Bandit (analyse statique de sécurité) – version finale", "commande": "bandit -r app -c pyproject.toml", "date": "26/11/2026 22:36:05", "code": 0, "duree": 0.704988, "dernieres": 40}

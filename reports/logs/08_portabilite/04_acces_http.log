@@ -1,0 +1,23 @@
+# Commande : curl -s http://127.0.0.1:8001/health && echo. && curl -s -I http://127.0.0.1:8001/ && docker compose -p biblio-propre exec -T db psql -U biblio -d bibliotheque < tools\comptage.sql
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:59:46
+# Code de sortie : 0
+# Durée : 0.9 s
+
+{"statut":"ok"} 
+HTTP/1.1 200 OK
+date: Thu, 26 Nov 2026 21:59:46 GMT
+content-length: 3651
+content-type: text/html; charset=utf-8
+set-cookie: csrf_token=GsTjbZ6d_ZjX9KoN9Tg4OrLo_hSy-XbnT2dD52QctEw; HttpOnly; Path=/; SameSite=strict
+content-security-policy: default-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'
+x-frame-options: DENY
+x-content-type-options: nosniff
+referrer-policy: same-origin
+cache-control: no-store
+
+ livres | exemplaires | utilisateurs | prets | lignes_audit 
+--------+-------------+--------------+-------+--------------
+  10000 |       20165 |           22 |    24 |           25
+(1 row)
+

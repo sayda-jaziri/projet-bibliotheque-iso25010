@@ -1,0 +1,1 @@
+{"titre": "Tests d'intégration – API + BDD, pages HTML, sécurité, CSRF", "commande": "pytest tests/integration -v -p no:cacheprovider", "date": "26/11/2026 22:34:52", "code": 0, "duree": 43.846327, "dernieres": 50}

@@ -1,0 +1,1 @@
+{"titre": "Régression ZAP – tests AVANT correction (défaut 500 reproduit, validation du code absente)", "commande": "pytest tests/integration/test_pages.py -k ZAP -p no:cacheprovider -q --tb=line", "date": "26/11/2026 22:20:45", "code": 1, "duree": 6.622263, "dernieres": 25}

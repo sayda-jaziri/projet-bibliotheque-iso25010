@@ -1,0 +1,1 @@
+{"titre": "SCA – pip-audit sur les versions EXACTES de l'image Docker (pip freeze)", "commande": "docker run --rm -v %CD%:/src:ro python:3.12-slim sh /src/tools/pip_audit_docker.sh /src/reports/securite/requirements-image.txt", "date": "26/11/2026 21:21:21", "code": 0, "duree": 296.484621, "dernieres": 0}

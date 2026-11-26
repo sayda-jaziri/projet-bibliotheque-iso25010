@@ -1,0 +1,25 @@
+# Commande : radon mi app -s
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:36:00
+# Code de sortie : 0
+# Durée : 0.4 s
+
+app\config.py - A (89.68)
+app\database.py - A (73.79)
+app\main.py - A (64.09)
+app\models.py - A (58.48)
+app\schemas.py - A (54.42)
+app\security.py - A (50.61)
+app\__init__.py - A (100.00)
+app\routes\auth.py - A (67.71)
+app\routes\catalogue.py - A (43.38)
+app\routes\dashboard.py - A (53.85)
+app\routes\pages.py - A (28.61)
+app\routes\prets.py - A (53.67)
+app\routes\utilisateurs.py - A (50.84)
+app\routes\__init__.py - A (100.00)
+app\services\audit.py - A (100.00)
+app\services\erreurs.py - A (100.00)
+app\services\prets.py - A (44.75)
+app\services\regles.py - A (67.57)
+app\services\__init__.py - A (100.00)

@@ -1,0 +1,398 @@
+# Commande : pytest tests/e2e/test_parcours.py -m e2e --browser firefox -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-firefox.xml --html=reports/e2e/e2e-firefox.html --self-contained-html
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:29:42
+# Code de sortie : 1
+# Durée : 4.2 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 9 items
+
+tests/e2e/test_parcours.py::test_S0_navigateur_reellement_utilise[firefox] ERROR
+tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[firefox] ERROR
+tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[firefox] ERROR
+tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[firefox] ERROR
+tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[firefox] ERROR
+tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[firefox] ERROR
+tests/e2e/test_parcours.py::test_S7_mauvais_mot_de_passe[firefox] ERROR
+tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[firefox] ERROR
+tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[firefox] ERROR
+
+=================================== ERRORS ====================================
+______ ERROR at setup of test_S0_navigateur_reellement_utilise[firefox] _______
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+_ ERROR at setup of test_S1_connexion_bibliothecaire_tableau_de_bord[firefox] _
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+_________ ERROR at setup of test_S2_recherche_et_pagination[firefox] __________
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+________ ERROR at setup of test_S3_creer_et_modifier_un_livre[firefox] ________
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+_______ ERROR at setup of test_S4_S5_pret_et_workflow_complet[firefox] ________
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+__________ ERROR at setup of test_S6_adherent_acces_refuse[firefox] ___________
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+___________ ERROR at setup of test_S7_mauvais_mot_de_passe[firefox] ___________
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+__ ERROR at setup of test_S8_adherent_reserve_un_livre_indisponible[firefox] __
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+___ ERROR at setup of test_S9_admin_gestion_utilisateurs_et_audit[firefox] ____
+
+launch_browser = <function launch_browser.<locals>.launch at 0x0000025B9BBA0510>
+
+    @pytest.fixture(scope="session")
+    def browser(launch_browser: Callable[[], Browser]) -> Generator[Browser, None, None]:
+>       browser = launch_browser()
+                  ^^^^^^^^^^^^^^^^
+
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\pytest_playwright\pytest_playwright.py:526: in launch
+    browser = browser_type.launch(**launch_options)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:4113: in launch
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\browser_type.py:176: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitable = <Future finished exception=Error('spawn UNKNOWN\nCall log:\n  - <launching> C:\\Users\\sayda\\AppData\\Local\\ms-playw...adless -profile C:\\Users\\sayda\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent\n')>
+mapper = <function BrowserTypeChannel.launch.<locals>.<lambda> at 0x0000025B9BBB77F0>
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -> Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+>       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: spawn UNKNOWN
+E       Call log:
+E         - <launching> C:\Users\sayda\AppData\Local\ms-playwright\firefox-1572\firefox\firefox.exe -no-remote -headless -profile C:\Users\sayda\AppData\Local\Temp\playwright_firefoxdev_profile-t5X6Jz -juggler-pipe -silent
+
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: Error
+- generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-firefox.xml -
+- Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-firefox.html -
+=========================== short test summary info ===========================
+ERROR tests/e2e/test_parcours.py::test_S0_navigateur_reellement_utilise[firefox]
+ERROR tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[firefox]
+ERROR tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[firefox] - ...
+ERROR tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[firefox]
+ERROR tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[firefox]
+ERROR tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[firefox] - pl...
+ERROR tests/e2e/test_parcours.py::test_S7_mauvais_mot_de_passe[firefox] - pla...
+ERROR tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[firefox]
+ERROR tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[firefox]
+============================== 9 errors in 2.03s ==============================

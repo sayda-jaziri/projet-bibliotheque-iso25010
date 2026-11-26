@@ -1,0 +1,1189 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Thu, 26 Nov 2026 21:55:02",
+	"created": "2026-11-26T21:55:02.969102460Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://app:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "94"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "4"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "98"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "18"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "48"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "25"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "86"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "1"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://app:8000",
+			"@host": "app",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-2",
+					"alert": "A Server Error response code was returned by the server",
+					"name": "A Server Error response code was returned by the server",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "31",
+							"uri": "http://app:8000/api/auteurs/2578570347654912503",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/2578570347654912503",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
+							"uri": "http://app:8000/api/livres/168030073851222021",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/168030073851222021",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://app:8000/api/prets/2672055614325444136",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/2672055614325444136",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://app:8000/api/utilisateurs/488617444858866362",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/488617444858866362",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "54"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "366",
+							"uri": "http://app:8000/api/auteurs",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795728512",
+							"otherinfo": "1795728512, which evaluates to: 2026-11-26 21:28:32."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1795728512, which evaluates to: 2026-11-26 21:28:32.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "15"
+				},
+				{
+					"pluginid": "100001",
+					"alertRef": "100001",
+					"alert": "Unexpected Content-Type was returned",
+					"name": "Unexpected Content-Type was returned",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A Content-Type of text/html was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
+					"instances":[ 
+						{
+							"id": "60",
+							"uri": "http://app:8000",
+							"nodeName": "http:\/\/app:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "3899",
+							"uri": "http://app:8000/",
+							"nodeName": "http:\/\/app:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "95"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "3884",
+							"uri": "http://app:8000/api/auteurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3885",
+							"uri": "http://app:8000/api/auteurs/10/",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://app:8000/api/exemplaires/10",
+							"nodeName": "http:\/\/app:8000\/api\/exemplaires\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "3915",
+							"uri": "http://app:8000/api/exemplaires/10/",
+							"nodeName": "http:\/\/app:8000\/api\/exemplaires\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://app:8000/api/livres/10",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "3903",
+							"uri": "http://app:8000/api/livres/10/",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://app:8000/api/reservations/10",
+							"nodeName": "http:\/\/app:8000\/api\/reservations\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3893",
+							"uri": "http://app:8000/api/reservations/10/",
+							"nodeName": "http:\/\/app:8000\/api\/reservations\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2895",
+							"uri": "http://app:8000/computeMetadata/v1/",
+							"nodeName": "http:\/\/app:8000\/computeMetadata\/v1\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2893",
+							"uri": "http://app:8000/latest/meta-data/",
+							"nodeName": "http:\/\/app:8000\/latest\/meta-data\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2915",
+							"uri": "http://app:8000/metadata/instance",
+							"nodeName": "http:\/\/app:8000\/metadata\/instance",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2921",
+							"uri": "http://app:8000/metadata/v1",
+							"nodeName": "http:\/\/app:8000\/metadata\/v1",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2899",
+							"uri": "http://app:8000/opc/v1/instance/",
+							"nodeName": "http:\/\/app:8000\/opc\/v1\/instance\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2906",
+							"uri": "http://app:8000/opc/v2/instance/",
+							"nodeName": "http:\/\/app:8000\/opc\/v2\/instance\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2925",
+							"uri": "http://app:8000/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/app:8000\/openstack\/latest\/meta_data.json",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://app:8000/284182886150228539",
+							"nodeName": "http:\/\/app:8000\/284182886150228539",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://app:8000/api",
+							"nodeName": "http:\/\/app:8000\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3887",
+							"uri": "http://app:8000/api/",
+							"nodeName": "http:\/\/app:8000\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://app:8000/api/5226565422944804013",
+							"nodeName": "http:\/\/app:8000\/api\/5226565422944804013",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://app:8000/api/audit?action=&utilisateur_id=&page=1&taille=50",
+							"nodeName": "http:\/\/app:8000\/api\/audit (action,page,taille,utilisateur_id)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3918",
+							"uri": "http://app:8000/api/auteurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3919",
+							"uri": "http://app:8000/api/auteurs/10/",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "4404",
+							"uri": "http://app:8000/api/auteurs/actuator/health",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://app:8000/api/auth",
+							"nodeName": "http:\/\/app:8000\/api\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3895",
+							"uri": "http://app:8000/api/auth/",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://app:8000/api/auth/967164552896248287",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/967164552896248287",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://app:8000/api/dashboard?debut=&fin=&categorie=",
+							"nodeName": "http:\/\/app:8000\/api\/dashboard (categorie,debut,fin)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://app:8000/api/exemplaires",
+							"nodeName": "http:\/\/app:8000\/api\/exemplaires",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3897",
+							"uri": "http://app:8000/api/exemplaires/",
+							"nodeName": "http:\/\/app:8000\/api\/exemplaires\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://app:8000/api/exemplaires/2658247968068260430",
+							"nodeName": "http:\/\/app:8000\/api\/exemplaires\/2658247968068260430",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://app:8000/api/livres?q=&categorie=&auteur=&disponible=&page=1&taille=20",
+							"nodeName": "http:\/\/app:8000\/api\/livres (auteur,categorie,disponible,page,q,taille)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://app:8000/api/livres/10/7702729745533992069",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10\/7702729745533992069",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "107",
+							"uri": "http://app:8000/api/penalites",
+							"nodeName": "http:\/\/app:8000\/api\/penalites",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3921",
+							"uri": "http://app:8000/api/penalites/",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "109",
+							"uri": "http://app:8000/api/penalites/10",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3923",
+							"uri": "http://app:8000/api/penalites/10/",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://app:8000/api/penalites/10/8339644776288957437",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/10\/8339644776288957437",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://app:8000/api/penalites/1797339763856251922",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/1797339763856251922",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://app:8000/api/prets?statut=",
+							"nodeName": "http:\/\/app:8000\/api\/prets (statut)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://app:8000/api/prets/10/4088541021727405286",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/10\/4088541021727405286",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://app:8000/api/reservations/3109446850870916039",
+							"nodeName": "http:\/\/app:8000\/api\/reservations\/3109446850870916039",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://app:8000/api/utilisateurs?role=",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs (role)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "42",
+							"uri": "http://app:8000/api/utilisateurs/10/2196318844948514436",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/10\/2196318844948514436",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "52",
+							"uri": "http://app:8000/api/utilisateurs/10/role",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/10\/role ()({role})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "923",
+							"uri": "http://app:8000/api/auteurs",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs ()({nom})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,mot_de_passe})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "43",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,mot_de_passe})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "421",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,mot_de_passe})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "3891",
+							"uri": "http://app:8000/api/auth/login/",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login\/ ()({email,mot_de_passe})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "378",
+							"uri": "http://app:8000/api/livres",
+							"nodeName": "http:\/\/app:8000\/api\/livres ()({isbn,titre,categorie,annee,auteur_ids:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://app:8000/api/livres",
+							"nodeName": "http:\/\/app:8000\/api\/livres ()({isbn,titre,categorie,annee,auteur_ids:[{}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3888",
+							"uri": "http://app:8000/api/livres/",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/ ()({isbn,titre,categorie,annee,auteur_ids:[{}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3984",
+							"uri": "http://app:8000/api/livres/10/exemplaires",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10\/exemplaires ()({code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://app:8000/api/livres/10/exemplaires",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10\/exemplaires ()({code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3905",
+							"uri": "http://app:8000/api/livres/10/exemplaires/",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10\/exemplaires\/ ()({code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://app:8000/api/penalites/10/payer",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/10\/payer",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3898",
+							"uri": "http://app:8000/api/penalites/10/payer/",
+							"nodeName": "http:\/\/app:8000\/api\/penalites\/10\/payer\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://app:8000/api/prets",
+							"nodeName": "http:\/\/app:8000\/api\/prets ()({adherent_id,exemplaire_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "47",
+							"uri": "http://app:8000/api/prets",
+							"nodeName": "http:\/\/app:8000\/api\/prets ()({adherent_id,exemplaire_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3913",
+							"uri": "http://app:8000/api/prets/",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/ ()({adherent_id,exemplaire_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://app:8000/api/prets/10/cloture",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/10\/cloture",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "3912",
+							"uri": "http://app:8000/api/prets/10/cloture/",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/10\/cloture\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://app:8000/api/prets/10/retour",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/10\/retour",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "3901",
+							"uri": "http://app:8000/api/prets/10/retour/",
+							"nodeName": "http:\/\/app:8000\/api\/prets\/10\/retour\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://app:8000/api/reservations",
+							"nodeName": "http:\/\/app:8000\/api\/reservations ()({livre_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3909",
+							"uri": "http://app:8000/api/reservations/",
+							"nodeName": "http:\/\/app:8000\/api\/reservations\/ ()({livre_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://app:8000/api/utilisateurs",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs ()({email,nom,mot_de_passe,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "51",
+							"uri": "http://app:8000/api/utilisateurs",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs ()({email,nom,mot_de_passe,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3917",
+							"uri": "http://app:8000/api/utilisateurs/",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/ ()({email,nom,mot_de_passe,role})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://app:8000/api/auteurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10 ()({nom})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "926",
+							"uri": "http://app:8000/api/auteurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10 ()({nom})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3883",
+							"uri": "http://app:8000/api/auteurs/10/",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10\/ ()({nom})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "364",
+							"uri": "http://app:8000/api/livres/10",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10 ()({isbn,titre,categorie,annee,auteur_ids:[]})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://app:8000/api/livres/10",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10 ()({isbn,titre,categorie,annee,auteur_ids:[{}]})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						},
+						{
+							"id": "3908",
+							"uri": "http://app:8000/api/livres/10/",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10\/ ()({isbn,titre,categorie,annee,auteur_ids:[{}]})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "422",
+							"otherinfo": ""
+						}
+					],
+					"count": "75",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "4061"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://app:8000/api/utilisateurs",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs ()({email,nom,mot_de_passe,role})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "mot_de_passe",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=mot_de_passe"
+						},
+						{
+							"id": "6",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,mot_de_passe})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "mot_de_passe",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=mot_de_passe"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=mot_de_passe</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "9"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "3",
+							"uri": "http://app:8000/api/utilisateurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/10",
+							"method": "DELETE",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "266",
+							"uri": "http://app:8000/api/auteurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs\/10",
+							"method": "GET",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "5",
+							"uri": "http://app:8000/api/auth/me",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/me",
+							"method": "GET",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "12",
+							"uri": "http://app:8000/api/utilisateurs?role=",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs (role)",
+							"method": "GET",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "7",
+							"uri": "http://app:8000/api/utilisateurs/10",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/10",
+							"method": "GET",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "13",
+							"uri": "http://app:8000/openapi.json",
+							"nodeName": "http:\/\/app:8000\/openapi.json",
+							"method": "GET",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "9",
+							"uri": "http://app:8000/api/utilisateurs/10/role",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs\/10\/role ()({role})",
+							"method": "PATCH",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "270",
+							"uri": "http://app:8000/api/auteurs",
+							"nodeName": "http:\/\/app:8000\/api\/auteurs ()({nom})",
+							"method": "POST",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "10",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,mot_de_passe})",
+							"method": "POST",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "4",
+							"uri": "http://app:8000/api/auth/logout",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/logout",
+							"method": "POST",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "11",
+							"uri": "http://app:8000/api/utilisateurs",
+							"nodeName": "http:\/\/app:8000\/api\/utilisateurs ()({email,nom,mot_de_passe,role})",
+							"method": "POST",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						},
+						{
+							"id": "263",
+							"uri": "http://app:8000/api/livres/10",
+							"nodeName": "http:\/\/app:8000\/api\/livres\/10 ()({isbn,titre,categorie,annee,auteur_ids:[{}]})",
+							"method": "PUT",
+							"param": "csrf_token",
+							"attack": "",
+							"evidence": "csrf_token",
+							"otherinfo": "cookie:csrf_token"
+						}
+					],
+					"count": "12",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:csrf_token</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "12"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

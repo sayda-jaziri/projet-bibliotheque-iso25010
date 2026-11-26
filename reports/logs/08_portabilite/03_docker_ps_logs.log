@@ -1,0 +1,20 @@
+# Commande : docker compose -p biblio-propre ps && echo. && docker compose -p biblio-propre logs app --no-log-prefix
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:59:42
+# Code de sortie : 0
+# Durée : 1.3 s
+
+NAME                  IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+biblio-propre-app-1   biblio-propre-app    "sh -c 'python -m sc…"   app       27 seconds ago   Up 21 seconds             127.0.0.1:8001->8000/tcp
+biblio-propre-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        28 seconds ago   Up 26 seconds (healthy)   5432/tcp
+ 
+OK : 22 utilisateurs, 100 auteurs, 10000 livres, 24 prêts créés.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started parent process [8]
+INFO:     Started server process [10]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Started server process [11]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.24.0.1:44100 - "GET /health HTTP/1.1" 200 OK

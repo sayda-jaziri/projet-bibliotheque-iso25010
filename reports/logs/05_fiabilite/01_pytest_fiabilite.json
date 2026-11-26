@@ -1,0 +1,1 @@
+{"titre": "Tests de fiabilité – rollback, reprise, panne BDD (503), rejeu, entrées invalides", "commande": "pytest tests/reliability -v -p no:cacheprovider", "date": "26/11/2026 22:35:38", "code": 0, "duree": 6.426568, "dernieres": 0}

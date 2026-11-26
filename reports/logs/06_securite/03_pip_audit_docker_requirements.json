@@ -1,0 +1,1 @@
+{"titre": "SCA – pip-audit dans un conteneur Linux (requirements.txt)", "commande": "docker run --rm -v %CD%:/src:ro python:3.12-slim sh /src/tools/pip_audit_docker.sh", "date": "26/11/2026 21:05:56", "code": 0, "duree": 411.672406, "dernieres": 0}

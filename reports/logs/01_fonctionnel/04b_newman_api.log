@@ -1,0 +1,284 @@
+# Commande : C:\Users\sayda\AppData\Local\Temp\claude\82c6f0e3918514de\becee851-0eaf-49a4-97e1-34cc5e835b2f\scratchpad\newman\node_modules\.bin\newman.cmd run tests/api/bibliotheque.postman_collection.json -e tests/api/local.postman_environment.json --env-var base_url=http://127.0.0.1:8001 -r cli,htmlextra,junit --reporter-htmlextra-export reports/api/newman.html --reporter-junit-export reports/api/newman-junit.xml --color off
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:59:49
+# Code de sortie : 0
+# Durée : 5.7 s
+
+newman
+
+Bibliothèque – tests API (contrat HTTP)
+
+□ 01 Authentification
+└ Accès sans token ni cookie (avant tout login) – 401
+  GET http://127.0.0.1:8001/api/livres [401 Unauthorized, 497B, 28ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  401
+
+└ Login bibliothécaire – 200 + token
+  POST http://127.0.0.1:8001/api/auth/login [200 OK, 788B, 219ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200 OK
+  √  structure TokenOut
+  √  cookie HttpOnly + SameSite
+
+└ Login admin – 200
+  POST http://127.0.0.1:8001/api/auth/login [200 OK, 755B, 201ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200 OK
+
+└ Login mauvais mot de passe – 401
+  POST http://127.0.0.1:8001/api/auth/login [401 Unauthorized, 392B, 24ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  401
+  √  message neutre
+
+└ Injection SQL au login – 401
+  POST http://127.0.0.1:8001/api/auth/login [401 Unauthorized, 392B, 27ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  401
+
+└ Me – 200
+  GET http://127.0.0.1:8001/api/auth/me [200 OK, 443B, 13ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  structure UtilisateurOut
+
+□ 02 Catalogue (CRUD, recherche, pagination, validation)
+└ Recherche paginée – 200
+  GET http://127.0.0.1:8001/api/livres?q=Livre&page=2&taille=5 [200 OK, 1.42kB, 30ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  structure PageLivres
+  √  pagination respectée
+  √  structure LivreOut
+
+└ Taille de page hors limite – 422
+  GET http://127.0.0.1:8001/api/livres?taille=1000 [422 Unprocessable Entity, 512B, 11ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  422
+
+└ Injection SQL dans la recherche – 200, 0 résultat
+  GET http://127.0.0.1:8001/api/livres?q=%27%20OR%201%3D1%20-- [200 OK, 390B, 27ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  aucun résultat
+
+└ Créer un auteur – 201
+  POST http://127.0.0.1:8001/api/auteurs [201 Created, 395B, 30ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  201
+
+└ Créer un livre – 201
+  POST http://127.0.0.1:8001/api/livres [201 Created, 537B, 34ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  201
+  √  auteur lié (N-N)
+
+└ RM6 – ISBN dupliqué – 409
+  POST http://127.0.0.1:8001/api/livres [409 Conflict, 420B, 14ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  409
+  √  code RM6
+
+└ Validation – corps invalide – 422
+  POST http://127.0.0.1:8001/api/livres [422 Unprocessable Entity, 748B, 20ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  422
+
+└ Modifier le livre – 200
+  PUT http://127.0.0.1:8001/api/livres/10001 [200 OK, 543B, 36ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  titre modifié
+
+└ Ajouter un exemplaire – 201
+  POST http://127.0.0.1:8001/api/livres/10001/exemplaires [201 Created, 429B, 29ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  201
+  √  disponible
+
+└ Livre inexistant – 404
+  GET http://127.0.0.1:8001/api/livres/99999999 [404 Not Found, 384B, 13ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  404
+
+□ 03 Utilisateurs et rôles
+└ Admin crée un adhérent – 201
+  POST http://127.0.0.1:8001/api/utilisateurs [201 Created, 456B, 218ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  201
+  √  rôle ADHERENT
+
+└ Login du nouvel adhérent – 200
+  POST http://127.0.0.1:8001/api/auth/login [200 OK, 768B, 213ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+
+└ Adhérent crée un livre – 403
+  POST http://127.0.0.1:8001/api/livres [403 Forbidden, 395B, 14ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  403
+
+└ Adhérent consulte le tableau de bord – 403
+  GET http://127.0.0.1:8001/api/dashboard [403 Forbidden, 395B, 12ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  403
+
+└ Bibliothécaire liste les utilisateurs – 403
+  GET http://127.0.0.1:8001/api/utilisateurs [403 Forbidden, 395B, 12ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  403
+
+□ 04 Workflow du prêt
+└ Créer un prêt – 201 EN_COURS
+  POST http://127.0.0.1:8001/api/prets [201 Created, 518B, 41ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  201
+  √  statut EN_COURS
+  √  RM2 : 14 jours
+
+└ RM5 – exemplaire déjà prêté – 409
+  POST http://127.0.0.1:8001/api/prets [409 Conflict, 417B, 22ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  409
+  √  code RM5
+
+└ WF1 – clôture directe interdite – 409
+  POST http://127.0.0.1:8001/api/prets/25/cloture [409 Conflict, 426B, 14ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  409
+  √  code WF1
+
+└ Adhérent voit son prêt – 200
+  GET http://127.0.0.1:8001/api/prets [200 OK, 515B, 15ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  uniquement ses prêts
+
+└ Retour – 200 RENDU
+  POST http://127.0.0.1:8001/api/prets/25/retour [200 OK, 518B, 20ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  statut RENDU, sans pénalité
+
+└ Clôture – 200 CLOTURE
+  POST http://127.0.0.1:8001/api/prets/25/cloture [200 OK, 520B, 24ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  statut CLOTURE
+
+└ Supprimer un livre avec historique – 409
+  DELETE http://127.0.0.1:8001/api/livres/10001 [409 Conflict, 442B, 14ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  409
+  √  code INT1
+
+└ Identifiant non entier – 422
+  GET http://127.0.0.1:8001/api/prets/abc [422 Unprocessable Entity, 518B, 14ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  422
+
+□ 05 Tableau de bord et audit
+└ Tableau de bord – 200
+  GET http://127.0.0.1:8001/api/dashboard?categorie=Test [200 OK, 566B, 37ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  structure DashboardOut
+  √  filtre catégorie : 1 prêt Test
+
+└ Audit – admin – 200 et action tracée
+  GET http://127.0.0.1:8001/api/audit?action=PRET_CLOTURE [200 OK, 489B, 14ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  200
+  √  clôture tracée
+
+└ Audit – bibliothécaire – 403
+  GET http://127.0.0.1:8001/api/audit [403 Forbidden, 395B, 12ms]
+  √  [global] temps de réponse < 500 ms
+  √  [global] en-têtes de sécurité présents
+  √  [global] pas d'en-tête Server
+  √  403
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                32 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                64 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │               152 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 4.1s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 4.73kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 45ms [min: 11ms, max: 219ms, s.d.: 63ms] │
+└─────────────────────────────────────────────────────────────────┘
+(node:35568) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

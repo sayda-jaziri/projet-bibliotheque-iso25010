@@ -1,0 +1,155 @@
+# Commande : pytest tests/integration/test_pages.py -k ZAP -p no:cacheprovider -q --tb=line
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:20:45
+# Code de sortie : 1
+# Durée : 6.6 s
+
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+E   app.services.erreurs.IntrouvableError: Adhérent introuvable
+
+The above exception was the direct cause of the following exception:
+E   sqlalchemy.orm.exc.ObjectDeletedError: Instance '<Exemplaire at 0x236b41ce250>' has been deleted, or its row is otherwise not present.
+------------------------------ Captured log call ------------------------------
+ERROR    bibliotheque:main.py:124 Erreur interne
+Traceback (most recent call last):
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\app\routes\pages.py", line 337, in creer_pret
+    service_prets.emprunter(db, adherent_id, exemplaire_id, utilisateur)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py", line 157, in emprunter_concurrent
+    raise IntrouvableError("Adhérent introuvable")
+app.services.erreurs.IntrouvableError: Adhérent introuvable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\app\main.py", line 66, in entetes_securite
+    reponse = await call_next(request)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\app\main.py", line 57, in jeton_csrf
+    reponse = await call_next(request)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 1916, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 3015, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 1945, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 1373, in handle
+    await effective_context.app(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\routing.py", line 383, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\fastapi\telemetry\_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\app\routes\pages.py", line 340, in creer_pret
+    return _rendre_livre(request, db, utilisateur, exemplaire.livre_id, str(exc), _code_http(exc))
+                                                   ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 575, in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1091, in get
+    value = self._fire_loader_callables(state, key, passive)
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\sqlalchemy\orm\attributes.py", line 1121, in _fire_loader_callables
+    return state._load_expired(state, passive)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\sqlalchemy\orm\state.py", line 833, in _load_expired
+    self.manager.expired_attribute_loader(self, toload, passive)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\sqlalchemy\orm\loading.py", line 1731, in _load_scalar_attributes
+    raise orm_exc.ObjectDeletedError(state)
+sqlalchemy.orm.exc.ObjectDeletedError: Instance '<Exemplaire at 0x236b41ce250>' has been deleted, or its row is otherwise not present.
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Lib\site-packages\sqlalchemy\orm\loading.py:1731: sqlalchemy.orm.exc.ObjectDeletedError: Instance '<Exemplaire at 0x236b41ce250>' has been deleted, or its row is otherwise not present.
+E   assert (200 == 422)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py:171: assert (200 == 422)
+E   assert (200 == 422)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py:171: assert (200 == 422)
+E   assert (200 == 422)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py:171: assert (200 == 422)
+E   assert (200 == 422)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py:171: assert (200 == 422)
+E   assert (200 == 422)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py:171: assert (200 == 422)
+E   assert (422 == 200)
+     +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\tests\integration\test_pages.py:178: assert (422 == 200)
+=========================== short test summary info ===========================
+FAILED tests/integration/test_pages.py::test_ZAP_pret_refuse_pendant_suppression_concurrente_pas_de_500
+FAILED tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[/exemplaires]
+FAILED tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[\\exemplaires]
+FAILED tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[../../etc/passwd]
+FAILED tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[EX 1]
+FAILED tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[<b>x</b>]
+FAILED tests/integration/test_pages.py::test_ZAP_statut_inconnu_sans_acces_fichier
+7 failed, 28 deselected in 3.80s

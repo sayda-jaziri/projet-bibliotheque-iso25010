@@ -1,0 +1,23 @@
+# Commande : pytest tests/integration/test_pages.py -k ZAP -p no:cacheprovider -v
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:21:14
+# Code de sortie : 0
+# Durée : 6.1 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 35 items / 28 deselected / 7 selected
+
+tests/integration/test_pages.py::test_ZAP_pret_refuse_pendant_suppression_concurrente_pas_de_500 PASSED [ 14%]
+tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[/exemplaires] PASSED [ 28%]
+tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[\\exemplaires] PASSED [ 42%]
+tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[../../etc/passwd] PASSED [ 57%]
+tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[EX 1] PASSED [ 71%]
+tests/integration/test_pages.py::test_ZAP_code_exemplaire_refuse_caracteres_dangereux[<b>x</b>] PASSED [ 85%]
+tests/integration/test_pages.py::test_ZAP_statut_inconnu_sans_acces_fichier PASSED [100%]
+
+====================== 7 passed, 28 deselected in 3.64s =======================

@@ -1,0 +1,27 @@
+# Commande : pytest tests/integration/test_identifiants.py -v -p no:cacheprovider
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:57:32
+# Code de sortie : 0
+# Durée : 6.0 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 11 items
+
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/auteurs/2578570347654912503] PASSED [  9%]
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/livres/2578570347654912503] PASSED [ 18%]
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/prets/2578570347654912503] PASSED [ 27%]
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/utilisateurs/2578570347654912503] PASSED [ 36%]
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/livres/2578570347654912503/exemplaires] PASSED [ 45%]
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/livres/0] PASSED [ 54%]
+tests/integration/test_identifiants.py::test_identifiant_hors_limites_refuse_422[/api/prets/-1] PASSED [ 63%]
+tests/integration/test_identifiants.py::test_identifiant_a_la_limite_accepte_404 PASSED [ 72%]
+tests/integration/test_identifiants.py::test_corps_json_identifiant_hors_limites_422 PASSED [ 81%]
+tests/integration/test_identifiants.py::test_formulaire_identifiant_hors_limites_422 PASSED [ 90%]
+tests/integration/test_identifiants.py::test_filet_de_securite_overflow_renvoie_422 PASSED [100%]
+
+============================= 11 passed in 2.96s ==============================

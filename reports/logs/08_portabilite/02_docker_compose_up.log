@@ -1,0 +1,24 @@
+# Commande : docker compose -p biblio-propre up -d
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 22:59:15
+# Code de sortie : 0
+# Durée : 7.0 s
+
+ Network biblio-propre_default Creating 
+ Volume biblio-propre_pgdata Creating 
+ Network biblio-propre_default Creating 
+ Volume biblio-propre_pgdata Creating 
+ Volume biblio-propre_pgdata Created 
+ Volume biblio-propre_pgdata Created 
+ Network biblio-propre_default Created 
+ Network biblio-propre_default Created 
+ Container biblio-propre-db-1 Creating 
+ Container biblio-propre-db-1 Created 
+ Container biblio-propre-app-1 Creating 
+ Container biblio-propre-app-1 Created 
+ Container biblio-propre-db-1 Starting 
+ Container biblio-propre-db-1 Started 
+ Container biblio-propre-db-1 Waiting 
+ Container biblio-propre-db-1 Healthy 
+ Container biblio-propre-app-1 Starting 
+ Container biblio-propre-app-1 Started 
