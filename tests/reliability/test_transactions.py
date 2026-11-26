@@ -52,6 +52,26 @@ def test_erreur_inattendue_renvoie_500_generique(biblio, adherent, livres, monke
     assert r.json() == {"detail": "Erreur interne du serveur"}
 
 
+def test_base_indisponible_renvoie_503(biblio, monkeypatch):
+    """Panne de la base (connexion perdue) : 503 + Retry-After, jamais de trace technique."""
+    from sqlalchemy.exc import OperationalError
+
+    from tests.conftest import entetes
+
+    def base_en_panne(*args, **kwargs):
+        raise OperationalError("SELECT 1", {}, Exception("connection refused"))
+
+    h = entetes(biblio)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        # La requête SQL de la recherche échoue comme si PostgreSQL était arrêté
+        monkeypatch.setattr("app.routes.catalogue.select", base_en_panne)
+        r = client.get("/api/livres", headers=h)
+    assert r.status_code == 503
+    assert r.json() == {"detail": "Service temporairement indisponible"}
+    assert r.headers["retry-after"] == "5"
+    assert "connection refused" not in r.text
+
+
 def test_emprunts_repetes_meme_exemplaire_un_seul_reussit(db, biblio, adherent, livres):
     """Rejeu (double clic, requête répétée) : un seul prêt créé (RM5)."""
     from app.services.erreurs import RegleMetierError

@@ -20,6 +20,17 @@ def test_D01_D02_curl_head_et_pas_de_version_serveur(client):
     assert "server" not in r.headers
 
 
+def test_docs_api_servie_en_local_sans_cdn_ni_script_inline(client):
+    """Correction des alertes ZAP sur /docs (CSP unsafe-inline, SRI, script inter-domaines)."""
+    r = client.get("/docs")
+    assert r.status_code == 200
+    assert "unsafe-inline" not in r.headers["content-security-policy"]
+    assert "cdn." not in r.text and "http" not in r.text.split("<body>")[1]
+    assert "<script>" not in r.text  # uniquement des <script src="/static/...">
+    assert client.get("/static/swagger/swagger-ui-bundle.js").status_code == 200
+    assert client.get("/static/swagger/init.js").status_code == 200
+
+
 def test_D01_entetes_aussi_sur_l_api_et_les_erreurs_metier(client):
     r = client.get("/api/livres")  # 401
     assert r.headers["x-frame-options"] == "DENY"

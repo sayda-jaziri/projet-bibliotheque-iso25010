@@ -18,8 +18,11 @@ MDP_TEST = "MotDePasse123!"
 
 @pytest.fixture(autouse=True)
 def base_vide():
+    from app.security import limiteur_connexion
+
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
+    limiteur_connexion.reinitialiser()
     yield
 
 
@@ -30,9 +33,25 @@ def db():
     session.close()
 
 
+class ClientNavigateur(TestClient):
+    """Se comporte comme un navigateur sur les formulaires HTML : il renvoie le jeton CSRF reçu
+    (cookie + champ caché). Les tests de tests/integration/test_csrf.py vérifient le refus sans jeton.
+    Passer `sans_csrf=True` pour envoyer un formulaire brut."""
+
+    def post(self, url, *args, sans_csrf: bool = False, **kwargs):
+        formulaire = not str(url).startswith("/api") and "json" not in kwargs and "content" not in kwargs
+        if formulaire and not sans_csrf:
+            if "csrf_token" not in self.cookies:
+                self.get("/connexion")
+            donnees = dict(kwargs.get("data") or {})
+            donnees.setdefault("csrf_token", self.cookies["csrf_token"])
+            kwargs["data"] = donnees
+        return super().post(url, *args, **kwargs)
+
+
 @pytest.fixture
 def client():
-    with TestClient(app) as c:
+    with ClientNavigateur(app) as c:
         yield c
 
 

@@ -1,0 +1,972 @@
+{
+    "info":  {
+                 "name":  "Bibliothèque – tests API (contrat HTTP)",
+                 "description":  "Codes HTTP, authentification, autorisation, validation, structure des réponses, CRUD, workflow, pagination. Exécution : voir tests/api/README.md",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "event":  [
+                  {
+                      "listen":  "test",
+                      "script":  {
+                                     "type":  "text/javascript",
+                                     "exec":  [
+                                                  "pm.test(\u0027[global] temps de réponse \u003c 500 ms\u0027, () =\u003e pm.expect(pm.response.responseTime).to.be.below(500));",
+                                                  "pm.test(\u0027[global] en-têtes de sécurité présents\u0027, () =\u003e {",
+                                                  "  pm.expect(pm.response.headers.get(\u0027X-Frame-Options\u0027)).to.eql(\u0027DENY\u0027);",
+                                                  "  pm.expect(pm.response.headers.get(\u0027X-Content-Type-Options\u0027)).to.eql(\u0027nosniff\u0027);",
+                                                  "  pm.expect(pm.response.headers.get(\u0027Content-Security-Policy\u0027)).to.include(\"default-src \u0027self\u0027\");",
+                                                  "});",
+                                                  "pm.test(\u0027[global] pas d\\\u0027en-tête Server\u0027, () =\u003e pm.expect(pm.response.headers.has(\u0027Server\u0027)).to.be.false);"
+                                              ]
+                                 }
+                  }
+              ],
+    "item":  [
+                 {
+                     "name":  "01 Authentification",
+                     "item":  [
+                                  {
+                                      "name":  "Accès sans token ni cookie (avant tout login) – 401",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  "{{base_url}}/api/livres"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027401\u0027, () =\u003e pm.response.to.have.status(401));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Login bibliothécaire – 200 + token",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auth/login",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\": \"{{biblio_email}}\", \"mot_de_passe\": \"{{biblio_mdp}}\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "const j = pm.response.json();",
+                                                                                    "pm.test(\u0027structure TokenOut\u0027, () =\u003e { pm.expect(j).to.have.keys(\u0027access_token\u0027,\u0027token_type\u0027,\u0027role\u0027); pm.expect(j.role).to.eql(\u0027BIBLIOTHECAIRE\u0027); });",
+                                                                                    "pm.test(\u0027cookie HttpOnly + SameSite\u0027, () =\u003e { const c = pm.response.headers.get(\u0027Set-Cookie\u0027).toLowerCase(); pm.expect(c).to.include(\u0027httponly\u0027); pm.expect(c).to.include(\u0027samesite=lax\u0027); });",
+                                                                                    "pm.collectionVariables.set(\u0027token_biblio\u0027, j.access_token);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Login admin – 200",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auth/login",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\": \"{{admin_email}}\", \"mot_de_passe\": \"{{admin_mdp}}\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\u0027token_admin\u0027, pm.response.json().access_token);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Login mauvais mot de passe – 401",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auth/login",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\": \"inconnu-{{$timestamp}}@biblio.tn\", \"mot_de_passe\": \"faux\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027401\u0027, () =\u003e pm.response.to.have.status(401));",
+                                                                                    "pm.test(\u0027message neutre\u0027, () =\u003e pm.expect(pm.response.json().detail).to.eql(\u0027Identifiants invalides\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Injection SQL au login – 401",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auth/login",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\": \"inj-{{$timestamp}}@biblio.tn\", \"mot_de_passe\": \"\u0027 OR \u00271\u0027=\u00271\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027401\u0027, () =\u003e pm.response.to.have.status(401));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Me – 200",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auth/me"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027structure UtilisateurOut\u0027, () =\u003e pm.expect(pm.response.json()).to.have.all.keys(\u0027id\u0027,\u0027email\u0027,\u0027nom\u0027,\u0027role\u0027,\u0027actif\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "02 Catalogue (CRUD, recherche, pagination, validation)",
+                     "item":  [
+                                  {
+                                      "name":  "Recherche paginée – 200",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres?q=Livre\u0026page=2\u0026taille=5"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "const j = pm.response.json();",
+                                                                                    "pm.test(\u0027structure PageLivres\u0027, () =\u003e pm.expect(j).to.have.all.keys(\u0027items\u0027,\u0027total\u0027,\u0027page\u0027,\u0027taille\u0027));",
+                                                                                    "pm.test(\u0027pagination respectée\u0027, () =\u003e { pm.expect(j.page).to.eql(2); pm.expect(j.items.length).to.be.at.most(5); });",
+                                                                                    "pm.test(\u0027structure LivreOut\u0027, () =\u003e pm.expect(j.items[0]).to.include.keys(\u0027id\u0027,\u0027isbn\u0027,\u0027titre\u0027,\u0027auteurs\u0027,\u0027nb_exemplaires\u0027,\u0027nb_disponibles\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Taille de page hors limite – 422",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres?taille=1000"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027422\u0027, () =\u003e pm.response.to.have.status(422));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Injection SQL dans la recherche – 200, 0 résultat",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres?q=%27%20OR%201%3D1%20--"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027aucun résultat\u0027, () =\u003e pm.expect(pm.response.json().total).to.eql(0));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Créer un auteur – 201",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auteurs",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"nom\": \"Auteur Newman {{$timestamp}}\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.collectionVariables.set(\u0027auteur_id\u0027, pm.response.json().id);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Créer un livre – 201",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"isbn\": \"{{isbn}}\", \"titre\": \"Livre Newman\", \"categorie\": \"Test\", \"annee\": 2026, \"auteur_ids\": [{{auteur_id}}]}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "prerequest",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "// ISBN-13 unique et valide (clé de contrôle calculée)",
+                                                                                    "const base = \u0027979\u0027 + String(Date.now()).slice(-9);",
+                                                                                    "let s = 0; for (let i = 0; i \u003c 12; i++) s += Number(base[i]) * (i % 2 === 0 ? 1 : 3);",
+                                                                                    "pm.collectionVariables.set(\u0027isbn\u0027, base + ((10 - s % 10) % 10));"
+                                                                                ]
+                                                                   }
+                                                    },
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                                    "const j = pm.response.json();",
+                                                                                    "pm.test(\u0027auteur lié (N-N)\u0027, () =\u003e pm.expect(j.auteurs[0].id).to.eql(Number(pm.collectionVariables.get(\u0027auteur_id\u0027))));",
+                                                                                    "pm.collectionVariables.set(\u0027livre_id\u0027, j.id);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "RM6 – ISBN dupliqué – 409",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"isbn\": \"{{isbn}}\", \"titre\": \"Doublon\", \"categorie\": \"Test\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027409\u0027, () =\u003e pm.response.to.have.status(409));",
+                                                                                    "pm.test(\u0027code RM6\u0027, () =\u003e pm.expect(pm.response.json().code).to.eql(\u0027RM6\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Validation – corps invalide – 422",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"isbn\": \"1\", \"titre\": \"\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027422\u0027, () =\u003e pm.response.to.have.status(422));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Modifier le livre – 200",
+                                      "request":  {
+                                                      "method":  "PUT",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres/{{livre_id}}",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"isbn\": \"{{isbn}}\", \"titre\": \"Livre Newman (modifié)\", \"categorie\": \"Test\", \"auteur_ids\": [{{auteur_id}}]}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027titre modifié\u0027, () =\u003e pm.expect(pm.response.json().titre).to.eql(\u0027Livre Newman (modifié)\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Ajouter un exemplaire – 201",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres/{{livre_id}}/exemplaires",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"code\": \"EX-NEWMAN-{{$timestamp}}\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                                    "pm.test(\u0027disponible\u0027, () =\u003e pm.expect(pm.response.json().disponible).to.be.true);",
+                                                                                    "pm.collectionVariables.set(\u0027exemplaire_id\u0027, pm.response.json().id);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Livre inexistant – 404",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres/99999999"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027404\u0027, () =\u003e pm.response.to.have.status(404));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "03 Utilisateurs et rôles",
+                     "item":  [
+                                  {
+                                      "name":  "Admin crée un adhérent – 201",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_admin}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/utilisateurs",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\": \"newman-{{$timestamp}}@biblio.tn\", \"nom\": \"Adhérent Newman\", \"mot_de_passe\": \"Newman1234!\", \"role\": \"ADHERENT\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                                    "const j = pm.response.json();",
+                                                                                    "pm.test(\u0027rôle ADHERENT\u0027, () =\u003e pm.expect(j.role).to.eql(\u0027ADHERENT\u0027));",
+                                                                                    "pm.collectionVariables.set(\u0027adherent_id\u0027, j.id);",
+                                                                                    "pm.collectionVariables.set(\u0027adherent_email\u0027, j.email);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Login du nouvel adhérent – 200",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/auth/login",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"email\": \"{{adherent_email}}\", \"mot_de_passe\": \"Newman1234!\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.collectionVariables.set(\u0027token_adherent\u0027, pm.response.json().access_token);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Adhérent crée un livre – 403",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_adherent}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"isbn\": \"9782070360024\", \"titre\": \"X\", \"categorie\": \"Roman\"}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027403\u0027, () =\u003e pm.response.to.have.status(403));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Adhérent consulte le tableau de bord – 403",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_adherent}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/dashboard"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027403\u0027, () =\u003e pm.response.to.have.status(403));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Bibliothécaire liste les utilisateurs – 403",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/utilisateurs"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027403\u0027, () =\u003e pm.response.to.have.status(403));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "04 Workflow du prêt",
+                     "item":  [
+                                  {
+                                      "name":  "Créer un prêt – 201 EN_COURS",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"adherent_id\": {{adherent_id}}, \"exemplaire_id\": {{exemplaire_id}}}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027201\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                                    "const j = pm.response.json();",
+                                                                                    "pm.test(\u0027statut EN_COURS\u0027, () =\u003e pm.expect(j.statut).to.eql(\u0027EN_COURS\u0027));",
+                                                                                    "pm.test(\u0027RM2 : 14 jours\u0027, () =\u003e pm.expect((new Date(j.date_retour_prevue) - new Date(j.date_emprunt)) / 86400000).to.eql(14));",
+                                                                                    "pm.collectionVariables.set(\u0027pret_id\u0027, j.id);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "RM5 – exemplaire déjà prêté – 409",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets",
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\"adherent_id\": {{adherent_id}}, \"exemplaire_id\": {{exemplaire_id}}}"
+                                                               }
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027409\u0027, () =\u003e pm.response.to.have.status(409));",
+                                                                                    "pm.test(\u0027code RM5\u0027, () =\u003e pm.expect(pm.response.json().code).to.eql(\u0027RM5\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "WF1 – clôture directe interdite – 409",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets/{{pret_id}}/cloture"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027409\u0027, () =\u003e pm.response.to.have.status(409));",
+                                                                                    "pm.test(\u0027code WF1\u0027, () =\u003e pm.expect(pm.response.json().code).to.eql(\u0027WF1\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Adhérent voit son prêt – 200",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_adherent}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027uniquement ses prêts\u0027, () =\u003e pm.response.json().forEach(p =\u003e pm.expect(p.adherent_id).to.eql(Number(pm.collectionVariables.get(\u0027adherent_id\u0027)))));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Retour – 200 RENDU",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets/{{pret_id}}/retour"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027statut RENDU, sans pénalité\u0027, () =\u003e { const j = pm.response.json(); pm.expect(j.statut).to.eql(\u0027RENDU\u0027); pm.expect(j.penalite).to.be.null; });"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Clôture – 200 CLOTURE",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets/{{pret_id}}/cloture"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027statut CLOTURE\u0027, () =\u003e pm.expect(pm.response.json().statut).to.eql(\u0027CLOTURE\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Supprimer un livre avec historique – 409",
+                                      "request":  {
+                                                      "method":  "DELETE",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/livres/{{livre_id}}"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027409\u0027, () =\u003e pm.response.to.have.status(409));",
+                                                                                    "pm.test(\u0027code INT1\u0027, () =\u003e pm.expect(pm.response.json().code).to.eql(\u0027INT1\u0027));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Identifiant non entier – 422",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/prets/abc"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027422\u0027, () =\u003e pm.response.to.have.status(422));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "05 Tableau de bord et audit",
+                     "item":  [
+                                  {
+                                      "name":  "Tableau de bord – 200",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/dashboard?categorie=Test"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027structure DashboardOut\u0027, () =\u003e pm.expect(pm.response.json()).to.have.all.keys(\u0027nb_livres\u0027,\u0027nb_adherents\u0027,\u0027prets_en_cours\u0027,\u0027prets_en_retard\u0027,\u0027taux_retard\u0027,\u0027penalites_impayees\u0027,\u0027prets_periode\u0027,\u0027top_livres\u0027));",
+                                                                                    "pm.test(\u0027filtre catégorie : 1 prêt Test\u0027, () =\u003e pm.expect(pm.response.json().prets_periode).to.be.at.least(1));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Audit – admin – 200 et action tracée",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_admin}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/audit?action=PRET_CLOTURE"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027200\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                                    "pm.test(\u0027clôture tracée\u0027, () =\u003e pm.expect(pm.response.json().some(l =\u003e l.entite_id === Number(pm.collectionVariables.get(\u0027pret_id\u0027)))).to.be.true);"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  },
+                                  {
+                                      "name":  "Audit – bibliothécaire – 403",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{token_biblio}}"
+                                                                     }
+                                                                 ],
+                                                      "url":  "{{base_url}}/api/audit"
+                                                  },
+                                      "event":  [
+                                                    {
+                                                        "listen":  "test",
+                                                        "script":  {
+                                                                       "exec":  [
+                                                                                    "pm.test(\u0027403\u0027, () =\u003e pm.response.to.have.status(403));"
+                                                                                ]
+                                                                   }
+                                                    }
+                                                ]
+                                  }
+                              ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "token_biblio",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "token_admin",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "token_adherent",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "isbn",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "auteur_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "livre_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "exemplaire_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "adherent_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "adherent_email",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "pret_id",
+                         "value":  ""
+                     }
+                 ]
+}
