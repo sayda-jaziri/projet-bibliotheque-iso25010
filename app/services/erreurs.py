@@ -12,3 +12,11 @@ class RegleMetierError(Exception):
 
 class IntrouvableError(Exception):
     """Ressource inexistante -> HTTP 404."""
+
+
+class TropDeTentativesError(Exception):
+    """Trop d'échecs de connexion -> HTTP 429 (anti force brute)."""
+
+
+class CsrfInvalideError(Exception):
+    """Formulaire soumis sans jeton anti-CSRF valide -> HTTP 403."""

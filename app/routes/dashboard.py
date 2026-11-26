@@ -75,7 +75,7 @@ def dashboard(debut: date | None = None, fin: date | None = None,
 
 @router.get("/audit", response_model=list[schemas.AuditOut])
 def journal(action: str | None = Query(default=None, max_length=50),
-            utilisateur_id: int | None = None,
+            utilisateur_id: int | None = Query(default=None, ge=1, le=schemas.ID_MAX),
             page: int = Query(default=1, ge=1), taille: int = Query(default=50, ge=1, le=200),
             db: Session = Depends(get_db), _: Utilisateur = Depends(require_role(Role.ADMIN))):
     requete = select(AuditLog).order_by(AuditLog.id.desc())

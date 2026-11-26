@@ -15,7 +15,7 @@ router = APIRouter(prefix="/api/utilisateurs", tags=["Utilisateurs"])
 admin_seulement = require_role(Role.ADMIN)
 
 
-def _charger(db: Session, utilisateur_id: int) -> Utilisateur:
+def _charger(db: Session, utilisateur_id: schemas.Identifiant) -> Utilisateur:
     utilisateur = db.get(Utilisateur, utilisateur_id)
     if utilisateur is None:
         raise IntrouvableError("Utilisateur introuvable")
@@ -50,13 +50,13 @@ def lister(role: Role | None = None, db: Session = Depends(get_db),
 
 
 @router.get("/{utilisateur_id}", response_model=schemas.UtilisateurOut)
-def lire(utilisateur_id: int, db: Session = Depends(get_db),
+def lire(utilisateur_id: schemas.Identifiant, db: Session = Depends(get_db),
          _: Utilisateur = Depends(admin_seulement)):
     return _charger(db, utilisateur_id)
 
 
 @router.patch("/{utilisateur_id}/role", response_model=schemas.UtilisateurOut)
-def changer_role(utilisateur_id: int, donnees: schemas.RoleIn, db: Session = Depends(get_db),
+def changer_role(utilisateur_id: schemas.Identifiant, donnees: schemas.RoleIn, db: Session = Depends(get_db),
                  admin: Utilisateur = Depends(admin_seulement)):
     utilisateur = _charger(db, utilisateur_id)
     ancien = utilisateur.role
@@ -68,7 +68,7 @@ def changer_role(utilisateur_id: int, donnees: schemas.RoleIn, db: Session = Dep
 
 
 @router.delete("/{utilisateur_id}", status_code=status.HTTP_204_NO_CONTENT)
-def desactiver(utilisateur_id: int, db: Session = Depends(get_db),
+def desactiver(utilisateur_id: schemas.Identifiant, db: Session = Depends(get_db),
                admin: Utilisateur = Depends(admin_seulement)):
     """Suppression logique : on désactive pour garder l'historique des prêts."""
     utilisateur = _charger(db, utilisateur_id)

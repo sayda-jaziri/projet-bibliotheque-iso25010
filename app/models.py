@@ -1,4 +1,4 @@
-﻿"""Entités métier.
+"""Entités métier.
 
 Relations :
 - Livre N-N Auteur (table livre_auteur)

@@ -1,10 +1,18 @@
-﻿"""Schémas Pydantic : validation des entrées et format des sorties de l'API."""
+"""Schémas Pydantic : validation des entrées et format des sorties de l'API."""
 
 from datetime import date, datetime
+from typing import Annotated
 
+from fastapi import Path
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 from app.models import Role, StatutPret, StatutReservation
+
+# Identifiants bornés au type INTEGER de PostgreSQL : une valeur hors limites est refusée (422) au lieu
+# de provoquer une erreur de base de données (défaut 500 trouvé par le scan ZAP de l'API).
+ID_MAX = 2_147_483_647
+Identifiant = Annotated[int, Path(ge=1, le=ID_MAX)]
+IdCorps = Annotated[int, Field(ge=1, le=ID_MAX)]
 
 
 class ORM(BaseModel):
@@ -57,7 +65,7 @@ class LivreIn(BaseModel):
     titre: str = Field(min_length=1, max_length=255)
     categorie: str = Field(min_length=2, max_length=80)
     annee: int | None = Field(default=None, ge=1400, le=2100)
-    auteur_ids: list[int] = Field(default_factory=list)
+    auteur_ids: list[IdCorps] = Field(default_factory=list, max_length=50)
 
 
 class LivreOut(ORM):
@@ -79,7 +87,9 @@ class PageLivres(BaseModel):
 
 
 class ExemplaireIn(BaseModel):
-    code: str = Field(min_length=2, max_length=40)
+    # Liste blanche : lettres, chiffres, tiret, souligné
+    # (durcissement suite à l'alerte ZAP « Path Traversal »)
+    code: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9_-]+$")
 
 
 class ExemplaireOut(ORM):
@@ -91,8 +101,8 @@ class ExemplaireOut(ORM):
 
 # --- Prêts / pénalités / réservations ---------------------------------------------------
 class PretIn(BaseModel):
-    adherent_id: int
-    exemplaire_id: int
+    adherent_id: IdCorps
+    exemplaire_id: IdCorps
 
 
 class PenaliteOut(ORM):
@@ -113,7 +123,7 @@ class PretOut(ORM):
 
 
 class ReservationIn(BaseModel):
-    livre_id: int
+    livre_id: IdCorps
 
 
 class ReservationOut(ORM):

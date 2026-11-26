@@ -34,7 +34,7 @@ def lister_prets(statut: StatutPret | None = None, db: Session = Depends(get_db)
 
 
 @router.get("/prets/{pret_id}", response_model=schemas.PretOut)
-def lire_pret(pret_id: int, db: Session = Depends(get_db),
+def lire_pret(pret_id: schemas.Identifiant, db: Session = Depends(get_db),
               utilisateur: Utilisateur = Depends(get_current_user)):
     pret = db.get(Pret, pret_id)
     if pret is None or (utilisateur.role == Role.ADHERENT and pret.adherent_id != utilisateur.id):
@@ -43,13 +43,13 @@ def lire_pret(pret_id: int, db: Session = Depends(get_db),
 
 
 @router.post("/prets/{pret_id}/retour", response_model=schemas.PretOut)
-def retourner(pret_id: int, db: Session = Depends(get_db),
+def retourner(pret_id: schemas.Identifiant, db: Session = Depends(get_db),
               acteur: Utilisateur = Depends(personnel)):
     return service.retourner(db, pret_id, acteur)
 
 
 @router.post("/prets/{pret_id}/cloture", response_model=schemas.PretOut)
-def cloturer(pret_id: int, db: Session = Depends(get_db),
+def cloturer(pret_id: schemas.Identifiant, db: Session = Depends(get_db),
              acteur: Utilisateur = Depends(personnel)):
     return service.cloturer(db, pret_id, acteur)
 
@@ -60,7 +60,7 @@ def mettre_a_jour_retards(db: Session = Depends(get_db), acteur: Utilisateur = D
 
 
 @router.post("/penalites/{penalite_id}/payer", response_model=schemas.PenaliteOut)
-def payer(penalite_id: int, db: Session = Depends(get_db),
+def payer(penalite_id: schemas.Identifiant, db: Session = Depends(get_db),
           acteur: Utilisateur = Depends(personnel)):
     return service.payer_penalite(db, penalite_id, acteur)
 
@@ -82,6 +82,6 @@ def lister_reservations(db: Session = Depends(get_db),
 
 
 @router.delete("/reservations/{reservation_id}", response_model=schemas.ReservationOut)
-def annuler(reservation_id: int, db: Session = Depends(get_db),
+def annuler(reservation_id: schemas.Identifiant, db: Session = Depends(get_db),
             utilisateur: Utilisateur = Depends(get_current_user)):
     return service.annuler_reservation(db, reservation_id, utilisateur)

@@ -32,7 +32,7 @@ def creer_auteur(donnees: schemas.AuteurIn, db: Session = Depends(get_db),
     return auteur
 
 
-def _charger_auteur(db: Session, auteur_id: int) -> Auteur:
+def _charger_auteur(db: Session, auteur_id: schemas.Identifiant) -> Auteur:
     auteur = db.get(Auteur, auteur_id)
     if auteur is None:
         raise IntrouvableError("Auteur introuvable")
@@ -40,13 +40,13 @@ def _charger_auteur(db: Session, auteur_id: int) -> Auteur:
 
 
 @router.get("/auteurs/{auteur_id}", response_model=schemas.AuteurOut)
-def lire_auteur(auteur_id: int, db: Session = Depends(get_db),
+def lire_auteur(auteur_id: schemas.Identifiant, db: Session = Depends(get_db),
                 _: Utilisateur = Depends(get_current_user)):
     return _charger_auteur(db, auteur_id)
 
 
 @router.put("/auteurs/{auteur_id}", response_model=schemas.AuteurOut)
-def modifier_auteur(auteur_id: int, donnees: schemas.AuteurIn, db: Session = Depends(get_db),
+def modifier_auteur(auteur_id: schemas.Identifiant, donnees: schemas.AuteurIn, db: Session = Depends(get_db),
                     acteur: Utilisateur = Depends(personnel)):
     auteur = _charger_auteur(db, auteur_id)
     auteur.nom = donnees.nom
@@ -56,7 +56,7 @@ def modifier_auteur(auteur_id: int, donnees: schemas.AuteurIn, db: Session = Dep
 
 
 @router.delete("/auteurs/{auteur_id}", status_code=status.HTTP_204_NO_CONTENT)
-def supprimer_auteur(auteur_id: int, db: Session = Depends(get_db),
+def supprimer_auteur(auteur_id: schemas.Identifiant, db: Session = Depends(get_db),
                      acteur: Utilisateur = Depends(personnel)):
     auteur = _charger_auteur(db, auteur_id)
     db.delete(auteur)
@@ -65,7 +65,7 @@ def supprimer_auteur(auteur_id: int, db: Session = Depends(get_db),
 
 
 # ======================================================================= Livres
-def _charger_livre(db: Session, livre_id: int) -> Livre:
+def _charger_livre(db: Session, livre_id: schemas.Identifiant) -> Livre:
     livre = db.get(Livre, livre_id)
     if livre is None:
         raise IntrouvableError("Livre introuvable")
@@ -124,7 +124,7 @@ def rechercher_livres(
 
 
 @router.get("/livres/{livre_id}", response_model=schemas.LivreOut)
-def lire_livre(livre_id: int, db: Session = Depends(get_db),
+def lire_livre(livre_id: schemas.Identifiant, db: Session = Depends(get_db),
                _: Utilisateur = Depends(get_current_user)):
     return _charger_livre(db, livre_id)
 
@@ -142,7 +142,7 @@ def creer_livre(donnees: schemas.LivreIn, db: Session = Depends(get_db),
 
 
 @router.put("/livres/{livre_id}", response_model=schemas.LivreOut)
-def modifier_livre(livre_id: int, donnees: schemas.LivreIn, db: Session = Depends(get_db),
+def modifier_livre(livre_id: schemas.Identifiant, donnees: schemas.LivreIn, db: Session = Depends(get_db),
                    acteur: Utilisateur = Depends(personnel)):
     livre = _charger_livre(db, livre_id)
     _appliquer(db, livre, donnees)
@@ -152,7 +152,7 @@ def modifier_livre(livre_id: int, donnees: schemas.LivreIn, db: Session = Depend
 
 
 @router.delete("/livres/{livre_id}", status_code=status.HTTP_204_NO_CONTENT)
-def supprimer_livre(livre_id: int, db: Session = Depends(get_db),
+def supprimer_livre(livre_id: schemas.Identifiant, db: Session = Depends(get_db),
                     acteur: Utilisateur = Depends(personnel)):
     livre = _charger_livre(db, livre_id)
     if any(e.prets for e in livre.exemplaires):
@@ -164,14 +164,15 @@ def supprimer_livre(livre_id: int, db: Session = Depends(get_db),
 
 # ======================================================================= Exemplaires
 @router.get("/livres/{livre_id}/exemplaires", response_model=list[schemas.ExemplaireOut])
-def lister_exemplaires(livre_id: int, db: Session = Depends(get_db),
+def lister_exemplaires(livre_id: schemas.Identifiant, db: Session = Depends(get_db),
                        _: Utilisateur = Depends(get_current_user)):
     return _charger_livre(db, livre_id).exemplaires
 
 
 @router.post("/livres/{livre_id}/exemplaires", response_model=schemas.ExemplaireOut,
              status_code=status.HTTP_201_CREATED)
-def ajouter_exemplaire(livre_id: int, donnees: schemas.ExemplaireIn, db: Session = Depends(get_db),
+def ajouter_exemplaire(livre_id: schemas.Identifiant, donnees: schemas.ExemplaireIn,
+                       db: Session = Depends(get_db),
                        acteur: Utilisateur = Depends(personnel)):
     _charger_livre(db, livre_id)
     if db.scalar(select(Exemplaire).where(Exemplaire.code == donnees.code)):
@@ -185,7 +186,7 @@ def ajouter_exemplaire(livre_id: int, donnees: schemas.ExemplaireIn, db: Session
 
 
 @router.delete("/exemplaires/{exemplaire_id}", status_code=status.HTTP_204_NO_CONTENT)
-def supprimer_exemplaire(exemplaire_id: int, db: Session = Depends(get_db),
+def supprimer_exemplaire(exemplaire_id: schemas.Identifiant, db: Session = Depends(get_db),
                          acteur: Utilisateur = Depends(personnel)):
     exemplaire = db.get(Exemplaire, exemplaire_id)
     if exemplaire is None:
