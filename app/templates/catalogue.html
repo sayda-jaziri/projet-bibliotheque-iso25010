@@ -1,34 +1,58 @@
 {% extends "base.html" %}
+{% from "_macros.html" import livre3d %}
 {% block titre %}Catalogue – Bibliothèque{% endblock %}
 {% block contenu %}
-<h1>Catalogue</h1>
-<form method="get" action="/catalogue" role="search" class="recherche">
-  <label for="q">Rechercher un titre ou un ISBN</label>
-  <input id="q" name="q" type="search" value="{{ q }}" maxlength="100">
+<div class="entete-page">
+  <div>
+    <h1 class="apparait">Le <span class="degrade">catalogue</span></h1>
+    <p class="sous-titre">{{ resultat.total }} livre{{ "s" if resultat.total != 1 }} · page {{ resultat.page }}</p>
+  </div>
+  {% if personnel %}<a href="/livres/nouveau" class="bouton">+ Ajouter un livre</a>{% endif %}
+</div>
+
+<form method="get" action="/catalogue" role="search" class="recherche carte">
+  <div class="champ">
+    <label for="q">Rechercher un titre ou un ISBN</label>
+    <input id="q" name="q" type="search" value="{{ q }}" maxlength="100" placeholder="Ex. : Python, 978…">
+  </div>
   <button type="submit">Rechercher</button>
 </form>
 
 {% if q %}<p id="resume">Résultats pour : <strong>{{ q }}</strong> ({{ resultat.total }})</p>{% endif %}
 
-<table>
-  <caption>Livres – page {{ resultat.page }}</caption>
-  <thead><tr><th scope="col">Titre</th><th scope="col">Auteur(s)</th><th scope="col">Catégorie</th><th scope="col">Disponibles</th></tr></thead>
-  <tbody>
+{% if resultat.items %}
+<ul class="grille-livres">
   {% for livre in resultat.items %}
-    <tr>
-      <td>{{ livre.titre }}</td>
-      <td>{{ livre.auteurs | map(attribute="nom") | join(", ") }}</td>
-      <td>{{ livre.categorie }}</td>
-      <td>{{ livre.nb_disponibles }} / {{ livre.nb_exemplaires }}</td>
-    </tr>
-  {% else %}
-    <tr><td colspan="4">Aucun livre trouvé.</td></tr>
+  <li class="carte fiche-livre apparait" data-tilt>
+    <div class="scene">
+      <div>
+        {{ livre3d(livre.titre, livre.categorie, livre.id) }}
+        <div class="ombre-sol"></div>
+      </div>
+    </div>
+    <div>
+      <h2><a href="/livres/{{ livre.id }}" class="lien-carte">{{ livre.titre }}</a></h2>
+      <p class="auteurs">{{ livre.auteurs | map(attribute="nom") | join(", ") or "Auteur inconnu" }}</p>
+    </div>
+    <div class="meta">
+      <span class="pastille">{{ livre.categorie }}</span>
+      {% if livre.nb_disponibles > 0 %}
+        <span class="pastille dispo"><span class="point" aria-hidden="true"></span>{{ livre.nb_disponibles }} / {{ livre.nb_exemplaires }} disponible{{ "s" if livre.nb_disponibles > 1 }}</span>
+      {% else %}
+        <span class="pastille indispo"><span class="point" aria-hidden="true"></span>Indisponible</span>
+      {% endif %}
+    </div>
+  </li>
   {% endfor %}
-  </tbody>
-</table>
+</ul>
+{% else %}
+<div class="carte vide">
+  <p>Aucun livre trouvé.</p>
+</div>
+{% endif %}
 
 <nav aria-label="Pagination" class="pagination">
-  {% if resultat.page > 1 %}<a href="?q={{ q | urlencode }}&page={{ resultat.page - 1 }}">← Précédent</a>{% endif %}
-  {% if resultat.page * resultat.taille < resultat.total %}<a href="?q={{ q | urlencode }}&page={{ resultat.page + 1 }}">Suivant →</a>{% endif %}
+  {% if resultat.page > 1 %}<a class="bouton secondaire" href="?q={{ q | urlencode }}&amp;page={{ resultat.page - 1 }}">← Précédent</a>{% endif %}
+  {% if resultat.page * resultat.taille < resultat.total %}<a class="bouton" href="?q={{ q | urlencode }}&amp;page={{ resultat.page + 1 }}">Suivant →</a>{% endif %}
 </nav>
 {% endblock %}

@@ -1,10 +1,48 @@
 {% extends "base.html" %}
+{% from "_macros.html" import livre3d, icone %}
 {% block contenu %}
-<h1>Bienvenue à la bibliothèque</h1>
-{% if utilisateur %}
-  <p>Bonjour {{ utilisateur.nom }}. <a href="/catalogue">Parcourir le catalogue</a></p>
-{% else %}
-  <p><a href="/connexion">Connectez-vous</a> pour consulter le catalogue.</p>
-{% endif %}
-<p class="aide">Documentation de l'API : <a href="/docs">/docs</a></p>
+<section class="hero">
+  <div class="apparait">
+    <h1>La bibliothèque, <span class="degrade">en trois dimensions</span>.</h1>
+    {% if utilisateur %}
+      <p class="sous-titre">Bonjour {{ utilisateur.nom }}. Parcourez le catalogue, suivez vos prêts et réservez les livres indisponibles.</p>
+      <div class="actions">
+        <a href="/catalogue" class="bouton">Parcourir le catalogue</a>
+        {% if utilisateur.role.value in ("ADMIN", "BIBLIOTHECAIRE") %}
+          <a href="/tableau-de-bord" class="bouton secondaire">Tableau de bord</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="sous-titre">Catalogue, prêts, réservations et pénalités : une application conçue et testée selon la norme ISO/IEC 25010.</p>
+      <div class="actions">
+        <a href="/connexion" class="bouton">Se connecter</a>
+        <a href="/docs" class="bouton secondaire">Documentation de l'API</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="pile scene">
+    {{ livre3d("Algorithmes et données", "Informatique", 0, "p1") }}
+    {{ livre3d("Le grand voyage", "Roman", 2, "p2") }}
+    {{ livre3d("Histoire des sciences", "Sciences", 1, "p3") }}
+  </div>
+</section>
+
+<section class="atouts" aria-label="Fonctionnalités">
+  <article class="carte apparait" data-tilt>
+    {{ icone("recherche") }}
+    <h2>Recherche rapide</h2>
+    <p>Par titre ou ISBN, paginée, même sur des milliers de livres.</p>
+  </article>
+  <article class="carte apparait" data-tilt>
+    {{ icone("pret") }}
+    <h2>Prêts maîtrisés</h2>
+    <p>3 prêts maximum, 14 jours, pénalités calculées automatiquement.</p>
+  </article>
+  <article class="carte apparait" data-tilt>
+    {{ icone("bouclier") }}
+    <h2>Sécurisé</h2>
+    <p>Rôles distincts, journal d'audit, protections OWASP vérifiées.</p>
+  </article>
+</section>
 {% endblock %}

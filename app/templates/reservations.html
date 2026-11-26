@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titre %}Réservations – Bibliothèque{% endblock %}
+{% block contenu %}
+<h1>{{ "Réservations" if personnel else "Mes réservations" }}</h1>
+<p class="sous-titre">Une réservation n'est possible que si aucun exemplaire n'est disponible (RM7).</p>
+
+<div class="carte">
+  <table class="tableau">
+    <caption class="sr-only">Liste des réservations</caption>
+    <thead>
+      <tr>
+        <th scope="col">N°</th>
+        {% if personnel %}<th scope="col">Adhérent</th>{% endif %}
+        <th scope="col">Livre</th><th scope="col">Date</th><th scope="col">Statut</th><th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in reservations %}
+      <tr>
+        <td>{{ r.id }}</td>
+        {% if personnel %}<td>{{ r.adherent.nom }}</td>{% endif %}
+        <td><a href="/livres/{{ r.livre_id }}">{{ r.livre.titre }}</a></td>
+        <td>{{ r.date_reservation.strftime("%d/%m/%Y %H:%M") }}</td>
+        <td><span class="statut s-{{ r.statut.value | lower }}">{{ r.statut.value }}</span></td>
+        <td>
+          {% if r.statut.value == "EN_ATTENTE" %}
+          <form method="post" action="/reservations/{{ r.id }}/annuler">{% include "_csrf.html" %}<button type="submit" class="petit secondaire-btn">Annuler</button></form>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="vide">Aucune réservation.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,13 +1,28 @@
 {% extends "base.html" %}
+{% from "_macros.html" import livre3d %}
 {% block titre %}Connexion – Bibliothèque{% endblock %}
 {% block contenu %}
-<h1>Connexion</h1>
-{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
-<form method="post" action="/connexion" class="carte">
-  <label for="email">Adresse email</label>
-  <input id="email" name="email" type="email" required autocomplete="username">
-  <label for="mot_de_passe">Mot de passe</label>
-  <input id="mot_de_passe" name="mot_de_passe" type="password" required autocomplete="current-password">
-  <button type="submit">Se connecter</button>
-</form>
+<div class="connexion">
+  <div class="scene">
+    <div>
+      {{ livre3d("Bienvenue à la bibliothèque", "Espace membre", 0) }}
+      <div class="ombre-sol"></div>
+    </div>
+  </div>
+
+  <form method="post" action="/connexion" class="formulaire carte apparait" data-tilt>{% include "_csrf.html" %}
+    <h1 class="profondeur">Connexion</h1>
+    <p class="aide profondeur">Accédez au catalogue et à vos prêts.</p>
+    {% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+    <div class="champ">
+      <label for="email">Adresse email</label>
+      <input id="email" name="email" type="email" required autocomplete="username" placeholder="nom@exemple.tn">
+    </div>
+    <div class="champ">
+      <label for="mot_de_passe">Mot de passe</label>
+      <input id="mot_de_passe" name="mot_de_passe" type="password" required autocomplete="current-password">
+    </div>
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
 {% endblock %}

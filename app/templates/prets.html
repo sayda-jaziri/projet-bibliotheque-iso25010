@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titre %}Prêts – Bibliothèque{% endblock %}
+{% block contenu %}
+<div class="entete-page">
+  <div>
+    <h1>{{ "Mes prêts" if not personnel else "Prêts" }}</h1>
+    <p class="sous-titre">Workflow : EN_COURS → EN_RETARD → RENDU → CLOTURE</p>
+  </div>
+  {% if personnel %}
+  <form method="post" action="/prets/retards">{% include "_csrf.html" %}
+    <button type="submit" class="bouton secondaire">Mettre à jour les retards</button>
+  </form>
+  {% endif %}
+</div>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+
+<form method="get" action="/prets" class="recherche carte">
+  <div class="champ">
+    <label for="statut">Filtrer par statut</label>
+    <select id="statut" name="statut">
+      <option value="">Tous</option>
+      {% for s in statuts %}<option value="{{ s.value }}" {% if s.value == statut %}selected{% endif %}>{{ s.value }}</option>{% endfor %}
+    </select>
+  </div>
+  <button type="submit">Filtrer</button>
+</form>
+
+<div class="carte">
+  <table class="tableau">
+    <caption class="sr-only">Liste des prêts</caption>
+    <thead>
+      <tr>
+        <th scope="col">N°</th>
+        {% if personnel %}<th scope="col">Adhérent</th>{% endif %}
+        <th scope="col">Livre</th><th scope="col">Emprunt</th><th scope="col">Retour prévu</th>
+        <th scope="col">Statut</th><th scope="col">Pénalité</th>
+        {% if personnel %}<th scope="col">Actions</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+    {% for p in prets %}
+      <tr>
+        <td>{{ p.id }}</td>
+        {% if personnel %}<td>{{ p.adherent.nom }}</td>{% endif %}
+        <td><a href="/livres/{{ p.exemplaire.livre_id }}">{{ p.exemplaire.livre.titre }}</a> <span class="aide">({{ p.exemplaire.code }})</span></td>
+        <td>{{ p.date_emprunt.strftime("%d/%m/%Y") }}</td>
+        <td>{{ p.date_retour_prevue.strftime("%d/%m/%Y") }}</td>
+        <td><span class="statut s-{{ p.statut.value | lower }}">{{ p.statut.value }}</span></td>
+        <td>
+          {% if p.penalite %}
+            {{ p.penalite.montant }} DT {% if p.penalite.payee %}<span class="pastille dispo">payée</span>{% else %}<span class="pastille indispo">due</span>{% endif %}
+          {% else %}—{% endif %}
+        </td>
+        {% if personnel %}
+        <td class="actions">
+          {% if p.statut.value in ("EN_COURS", "EN_RETARD") %}
+            <form method="post" action="/prets/{{ p.id }}/retour">{% include "_csrf.html" %}<button type="submit" class="petit">Retour</button></form>
+          {% endif %}
+          {% if p.penalite and not p.penalite.payee %}
+            <form method="post" action="/penalites/{{ p.penalite.id }}/payer">{% include "_csrf.html" %}<button type="submit" class="petit secondaire-btn">Encaisser</button></form>
+          {% endif %}
+          {% if p.statut.value == "RENDU" %}
+            <form method="post" action="/prets/{{ p.id }}/cloture">{% include "_csrf.html" %}<button type="submit" class="petit secondaire-btn">Clôturer</button></form>
+          {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="vide">Aucun prêt.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

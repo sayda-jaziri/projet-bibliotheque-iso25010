@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "_macros.html" import livre3d %}
+{% block titre %}{{ livre.titre }} – Bibliothèque{% endblock %}
+{% block contenu %}
+<p><a href="/catalogue">← Retour au catalogue</a></p>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+
+<section class="fiche">
+  <div class="scene">
+    <div>
+      {{ livre3d(livre.titre, livre.categorie, livre.id) }}
+      <div class="ombre-sol"></div>
+    </div>
+  </div>
+  <div class="carte apparait">
+    <h1>{{ livre.titre }}</h1>
+    <dl class="details">
+      <dt>Auteur(s)</dt><dd>{{ livre.auteurs | map(attribute="nom") | join(", ") or "—" }}</dd>
+      <dt>ISBN</dt><dd>{{ livre.isbn }}</dd>
+      <dt>Catégorie</dt><dd>{{ livre.categorie }}</dd>
+      <dt>Année</dt><dd>{{ livre.annee or "—" }}</dd>
+      <dt>Disponibilité</dt>
+      <dd>
+        {% if livre.nb_disponibles > 0 %}
+          <span class="pastille dispo"><span class="point" aria-hidden="true"></span>{{ livre.nb_disponibles }} / {{ livre.nb_exemplaires }} disponible(s)</span>
+        {% else %}
+          <span class="pastille indispo"><span class="point" aria-hidden="true"></span>Aucun exemplaire disponible</span>
+        {% endif %}
+      </dd>
+    </dl>
+    <div class="barre-actions">
+      {% if personnel %}
+        <a href="/livres/{{ livre.id }}/modifier" class="bouton secondaire">Modifier</a>
+        <form method="post" action="/livres/{{ livre.id }}/supprimer">{% include "_csrf.html" %}
+          <button type="submit" class="danger">Supprimer</button>
+        </form>
+      {% elif utilisateur.role.value == "ADHERENT" and livre.nb_disponibles == 0 %}
+        <form method="post" action="/livres/{{ livre.id }}/reserver">{% include "_csrf.html" %}
+          <button type="submit">Réserver ce livre</button>
+        </form>
+      {% elif utilisateur.role.value == "ADHERENT" %}
+        <p class="aide">Un exemplaire est disponible : présentez-vous au comptoir pour l'emprunter.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<h2>Exemplaires</h2>
+<div class="carte">
+  <table class="tableau">
+    <caption class="sr-only">Exemplaires du livre</caption>
+    <thead><tr><th scope="col">Code</th><th scope="col">État</th>{% if personnel %}<th scope="col">Prêter à</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for ex in livre.exemplaires %}
+      <tr>
+        <td>{{ ex.code }}</td>
+        <td>{% if ex.disponible %}<span class="pastille dispo">Disponible</span>{% else %}<span class="pastille indispo">Prêté</span>{% endif %}</td>
+        {% if personnel %}
+        <td>
+          {% if ex.disponible %}
+          <form method="post" action="/prets" class="ligne-form">{% include "_csrf.html" %}
+            <input type="hidden" name="exemplaire_id" value="{{ ex.id }}">
+            <label for="adh-{{ ex.id }}" class="sr-only">Adhérent pour l'exemplaire {{ ex.code }}</label>
+            <select id="adh-{{ ex.id }}" name="adherent_id" required>
+              {% for a in adherents %}<option value="{{ a.id }}">{{ a.nom }} ({{ a.email }})</option>{% endfor %}
+            </select>
+            <button type="submit" class="petit">Prêter</button>
+          </form>
+          {% else %}—{% endif %}
+        </td>
+        {% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="3">Aucun exemplaire.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  {% if personnel %}
+  <form method="post" action="/livres/{{ livre.id }}/exemplaires" class="ligne-form ajout">{% include "_csrf.html" %}
+    <label for="code">Nouvel exemplaire (code)</label>
+    <input id="code" name="code" required maxlength="40" placeholder="EX-…">
+    <button type="submit" class="petit">Ajouter</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

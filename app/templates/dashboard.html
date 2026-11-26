@@ -1,18 +1,61 @@
 {% extends "base.html" %}
+{% from "_macros.html" import icone %}
 {% block titre %}Tableau de bord – Bibliothèque{% endblock %}
 {% block contenu %}
-<h1>Tableau de bord</h1>
+<h1 class="apparait">Tableau de bord</h1>
+<p class="sous-titre">Vue d'ensemble de l'activité de la bibliothèque.</p>
+
 <section class="indicateurs" aria-label="Indicateurs">
-  <div class="carte"><span class="valeur">{{ indicateurs.nb_livres }}</span><span>livres</span></div>
-  <div class="carte"><span class="valeur">{{ indicateurs.nb_adherents }}</span><span>adhérents</span></div>
-  <div class="carte"><span class="valeur">{{ indicateurs.prets_en_cours }}</span><span>prêts en cours</span></div>
-  <div class="carte"><span class="valeur">{{ indicateurs.prets_en_retard }}</span><span>prêts en retard</span></div>
-  <div class="carte"><span class="valeur">{{ (indicateurs.taux_retard * 100) | round(1) }} %</span><span>taux de retard</span></div>
-  <div class="carte"><span class="valeur">{{ indicateurs.penalites_impayees }} DT</span><span>pénalités impayées</span></div>
+  <div class="carte kpi apparait" data-tilt>
+    {{ icone("livre") }}
+    <span class="valeur profondeur">{{ indicateurs.nb_livres }}</span>
+    <span class="libelle">livres au catalogue</span>
+  </div>
+  <div class="carte kpi k-cyan apparait" data-tilt>
+    {{ icone("utilisateurs") }}
+    <span class="valeur profondeur">{{ indicateurs.nb_adherents }}</span>
+    <span class="libelle">adhérents</span>
+  </div>
+  <div class="carte kpi k-vert apparait" data-tilt>
+    {{ icone("pret") }}
+    <span class="valeur profondeur">{{ indicateurs.prets_en_cours }}</span>
+    <span class="libelle">prêts en cours</span>
+  </div>
+  <div class="carte kpi k-orange apparait" data-tilt>
+    {{ icone("horloge") }}
+    <span class="valeur profondeur">{{ indicateurs.prets_en_retard }}</span>
+    <span class="libelle">prêts en retard</span>
+  </div>
+  <div class="carte kpi k-rose apparait" data-tilt>
+    {{ icone("graphe") }}
+    <span class="valeur profondeur">{{ (indicateurs.taux_retard * 100) | round(1) }} %</span>
+    <span class="libelle">taux de retard</span>
+  </div>
+  <div class="carte kpi k-rouge apparait" data-tilt>
+    {{ icone("pieces") }}
+    <span class="valeur profondeur">{{ indicateurs.penalites_impayees }} DT</span>
+    <span class="libelle">pénalités impayées</span>
+  </div>
 </section>
+
 <h2>Top 5 des livres empruntés</h2>
-<ol>
-  {% for l in indicateurs.top_livres %}<li>{{ l.titre }} ({{ l.nb_prets }})</li>{% else %}<li>Aucun prêt.</li>{% endfor %}
-</ol>
+<div class="carte">
+  {% if indicateurs.top_livres %}
+    {% set max_prets = indicateurs.top_livres[0].nb_prets %}
+    <ol class="top-livres">
+      {% for l in indicateurs.top_livres %}
+      <li>
+        <span class="rang" aria-hidden="true">{{ loop.index }}</span>
+        <span>{{ l.titre }}</span>
+        <span class="pastille">{{ l.nb_prets }} prêt{{ "s" if l.nb_prets > 1 }}</span>
+        <progress value="{{ l.nb_prets }}" max="{{ max_prets }}" aria-label="{{ l.nb_prets }} prêts">{{ l.nb_prets }}</progress>
+      </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="vide">Aucun prêt pour le moment.</p>
+  {% endif %}
+</div>
+
 <p class="aide">Filtres par période et catégorie : <code>GET /api/dashboard?debut=AAAA-MM-JJ&amp;fin=…&amp;categorie=…</code></p>
 {% endblock %}

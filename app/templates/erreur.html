@@ -1,5 +1,17 @@
 {% extends "base.html" %}
+{% from "_macros.html" import livre3d %}
 {% block contenu %}
-<h1>{{ message }}</h1>
-<p><a href="/">Retour à l'accueil</a></p>
+<div class="connexion">
+  <div class="scene">
+    <div>
+      {{ livre3d("Page interdite", "Erreur", 5) }}
+      <div class="ombre-sol"></div>
+    </div>
+  </div>
+  <div class="carte apparait" data-tilt>
+    <h1 class="profondeur">{{ message }}</h1>
+    <p class="aide">Vous n'avez pas les droits nécessaires pour voir cette page.</p>
+    <a href="/" class="bouton">Retour à l'accueil</a>
+  </div>
+</div>
 {% endblock %}

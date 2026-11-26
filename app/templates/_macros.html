@@ -1,0 +1,29 @@
+{# Livre en 3D (CSS pur). `teinte` = 0..5 pour la couleur de couverture. Décoratif : masqué aux lecteurs d'écran. #}
+{% macro livre3d(titre, categorie="", teinte=0, classe="") -%}
+<div class="livre3d couv-{{ teinte % 6 }} {{ classe }}" aria-hidden="true">
+  <div class="face dos"></div>
+  <div class="face tranche"></div>
+  <div class="face pages"></div>
+  <div class="face haut"></div>
+  <div class="face couv">
+    <span class="cat-couv">{{ categorie }}</span>
+    <span class="titre-couv">{{ titre }}</span>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro icone(nom) -%}
+<span class="icone" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#e8ecf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {%- if nom == "livre" -%}<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>
+  {%- elif nom == "utilisateurs" -%}<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  {%- elif nom == "pret" -%}<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+  {%- elif nom == "horloge" -%}<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+  {%- elif nom == "graphe" -%}<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>
+  {%- elif nom == "pieces" -%}<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>
+  {%- elif nom == "bouclier" -%}<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  {%- elif nom == "recherche" -%}<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+  {%- endif -%}
+  </svg>
+</span>
+{%- endmacro %}

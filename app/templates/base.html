@@ -3,26 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>{% block titre %}Bibliothèque{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
+  {% set chemin = request.url.path %}
   <header>
-    <nav aria-label="Navigation principale">
-      <a href="/" class="logo">Bibliothèque</a>
+    <nav class="principale" aria-label="Navigation principale">
+      <a href="/" class="logo">
+        <span class="cube" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        Bibliothèque
+      </a>
       {% if utilisateur %}
-        <a href="/catalogue">Catalogue</a>
         {% if utilisateur.role.value in ("ADMIN", "BIBLIOTHECAIRE") %}
-          <a href="/tableau-de-bord">Tableau de bord</a>
+          <a href="/tableau-de-bord" class="lien-nav" {% if chemin == "/tableau-de-bord" %}aria-current="page"{% endif %}>Tableau de bord</a>
         {% endif %}
-        <span class="qui">{{ utilisateur.nom }} ({{ utilisateur.role.value }})</span>
-        <a href="/deconnexion">Se déconnecter</a>
+        <a href="/catalogue" class="lien-nav" {% if chemin == "/catalogue" %}aria-current="page"{% endif %}>Catalogue</a>
+        <a href="/prets" class="lien-nav" {% if chemin == "/prets" %}aria-current="page"{% endif %}>{{ "Mes prêts" if utilisateur.role.value == "ADHERENT" else "Prêts" }}</a>
+        <a href="/reservations" class="lien-nav" {% if chemin == "/reservations" %}aria-current="page"{% endif %}>Réservations</a>
+        {% if utilisateur.role.value == "ADMIN" %}
+          <a href="/admin/utilisateurs" class="lien-nav" {% if chemin == "/admin/utilisateurs" %}aria-current="page"{% endif %}>Utilisateurs</a>
+          <a href="/admin/audit" class="lien-nav" {% if chemin == "/admin/audit" %}aria-current="page"{% endif %}>Audit</a>
+        {% endif %}
+        <span class="badge-utilisateur">
+          <span class="avatar" aria-hidden="true">{{ utilisateur.nom[:1] | upper }}</span>
+          <span>{{ utilisateur.nom }} <span class="role">· {{ utilisateur.role.value | lower }}</span></span>
+        </span>
+        <a href="/deconnexion" class="lien-nav">Se déconnecter</a>
       {% else %}
-        <a href="/connexion">Se connecter</a>
+        <a href="/connexion" class="lien-nav" {% if chemin == "/connexion" %}aria-current="page"{% endif %}>Se connecter</a>
       {% endif %}
     </nav>
   </header>
   <main>
+    {% if message_ok %}<p class="flash" role="status">{{ message_ok }}</p>{% endif %}
     {% block contenu %}{% endblock %}
   </main>
 </body>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titre %}{{ "Modifier" if livre else "Nouveau livre" }} – Bibliothèque{% endblock %}
+{% block contenu %}
+<p><a href="{{ '/livres/%d' % livre.id if livre else '/catalogue' }}">← Retour</a></p>
+<h1>{{ "Modifier le livre" if livre else "Nouveau livre" }}</h1>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+
+<form method="post" action="{{ '/livres/%d/modifier' % livre.id if livre else '/livres/nouveau' }}" class="carte grille-form">{% include "_csrf.html" %}
+  <div class="champ">
+    <label for="isbn">ISBN-13</label>
+    <input id="isbn" name="isbn" required maxlength="17" value="{{ valeurs.isbn or '' }}" placeholder="978…">
+  </div>
+  <div class="champ">
+    <label for="titre">Titre</label>
+    <input id="titre" name="titre" required maxlength="255" value="{{ valeurs.titre or '' }}">
+  </div>
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <input id="categorie" name="categorie" required maxlength="80" value="{{ valeurs.categorie or '' }}">
+  </div>
+  <div class="champ">
+    <label for="annee">Année</label>
+    <input id="annee" name="annee" inputmode="numeric" maxlength="4" value="{{ valeurs.annee or '' }}">
+  </div>
+  <div class="champ">
+    <label for="auteur_ids">Auteur(s) existant(s)</label>
+    <select id="auteur_ids" name="auteur_ids" multiple size="6">
+      {% for a in auteurs %}
+        <option value="{{ a.id }}" {% if a.id in (valeurs.auteur_ids or []) %}selected{% endif %}>{{ a.nom }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="champ">
+    <label for="nouvel_auteur">Ou nouvel auteur</label>
+    <input id="nouvel_auteur" name="nouvel_auteur" maxlength="150">
+  </div>
+  <div class="champ plein">
+    <button type="submit">{{ "Enregistrer" if livre else "Créer le livre" }}</button>
+  </div>
+</form>
+{% endblock %}
