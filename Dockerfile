@@ -15,4 +15,4 @@ USER appuser
 
 EXPOSE 8000
 # --no-server-header : ne pas annoncer la version du serveur (TP3, test D02)
-CMD ["sh", "-c", "python -m scripts.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-server-header"]
+CMD ["sh", "-c", "python -m scripts.seed --livres ${SEED_LIVRES:-200} && uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-server-header --workers ${WORKERS:-2}"]

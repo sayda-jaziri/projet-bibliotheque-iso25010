@@ -18,8 +18,10 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://biblio:${POSTGRES_PASSWORD:-biblio_dev}@db:5432/bibliotheque
       SECRET_KEY: ${SECRET_KEY:-changez-moi-dans-le-fichier-env}
+      SEED_LIVRES: ${SEED_LIVRES:-200}   # 10000 pour les tests de performance
+      WORKERS: ${WORKERS:-2}
     ports:
-      - "127.0.0.1:8000:8000"   # accessible uniquement depuis votre machine
+      - "127.0.0.1:${APP_PORT:-8000}:8000"   # accessible uniquement depuis votre machine
     depends_on:
       db:
         condition: service_healthy

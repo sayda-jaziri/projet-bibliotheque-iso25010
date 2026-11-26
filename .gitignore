@@ -8,6 +8,8 @@ venv/
 htmlcov/
 .pytest_cache/
 .ruff_cache/
-# Les rapports générés sont des preuves : on garde le dossier, on commite les versions finales à la main
-reports/*
-!reports/.gitkeep
+# Les rapports de reports/ sont des PREUVES (livrables) : ils sont versionnés.
+# Seuls les fichiers volumineux et régénérables sont exclus.
+reports/e2e/traces/
+reports/performance/*_stats_history.csv
+docs/rapport_final_ISO25010.html
