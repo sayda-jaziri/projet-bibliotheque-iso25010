@@ -1,0 +1,42 @@
+[project]
+name = "projet-bibliotheque"
+version = "0.1.0"
+description = "Application de gestion de bibliothèque – projet qualité ISO/IEC 25010"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+markers = [
+    "e2e: tests de bout en bout Playwright (application lancée requise)",
+]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C90"]
+ignore = ["B008"]  # Depends() dans les paramètres : idiome FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # assert et mots de passe de test autorisés dans les tests
+"scripts/**" = ["S105", "S106"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "venv"]

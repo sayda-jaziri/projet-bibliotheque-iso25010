@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Bibliothèque{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <nav aria-label="Navigation principale">
+      <a href="/" class="logo">Bibliothèque</a>
+      {% if utilisateur %}
+        <a href="/catalogue">Catalogue</a>
+        {% if utilisateur.role.value in ("ADMIN", "BIBLIOTHECAIRE") %}
+          <a href="/tableau-de-bord">Tableau de bord</a>
+        {% endif %}
+        <span class="qui">{{ utilisateur.nom }} ({{ utilisateur.role.value }})</span>
+        <a href="/deconnexion">Se déconnecter</a>
+      {% else %}
+        <a href="/connexion">Se connecter</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block contenu %}{% endblock %}
+  </main>
+</body>
+</html>

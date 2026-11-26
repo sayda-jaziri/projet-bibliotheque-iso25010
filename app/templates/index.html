@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Bienvenue à la bibliothèque</h1>
+{% if utilisateur %}
+  <p>Bonjour {{ utilisateur.nom }}. <a href="/catalogue">Parcourir le catalogue</a></p>
+{% else %}
+  <p><a href="/connexion">Connectez-vous</a> pour consulter le catalogue.</p>
+{% endif %}
+<p class="aide">Documentation de l'API : <a href="/docs">/docs</a></p>
+{% endblock %}

@@ -1,0 +1,19 @@
+-r requirements.txt
+
+# Tests (unitaires, intégration, fiabilité)
+pytest>=8.3
+pytest-cov>=6.0
+pytest-html>=4.1
+httpx>=0.28
+
+# Qualité / maintenabilité
+ruff>=0.8
+radon>=6.0
+
+# Sécurité : SAST (Bandit) et SCA (pip-audit) – cf. TP2
+bandit>=1.8
+pip-audit>=2.7
+
+# À installer quand vous attaquerez ces couches :
+#   pip install pytest-playwright && playwright install chromium firefox   (E2E)
+#   pip install locust                                                     (performance)

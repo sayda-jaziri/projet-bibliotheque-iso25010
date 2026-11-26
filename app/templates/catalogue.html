@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titre %}Catalogue – Bibliothèque{% endblock %}
+{% block contenu %}
+<h1>Catalogue</h1>
+<form method="get" action="/catalogue" role="search" class="recherche">
+  <label for="q">Rechercher un titre ou un ISBN</label>
+  <input id="q" name="q" type="search" value="{{ q }}" maxlength="100">
+  <button type="submit">Rechercher</button>
+</form>
+
+{% if q %}<p id="resume">Résultats pour : <strong>{{ q }}</strong> ({{ resultat.total }})</p>{% endif %}
+
+<table>
+  <caption>Livres – page {{ resultat.page }}</caption>
+  <thead><tr><th scope="col">Titre</th><th scope="col">Auteur(s)</th><th scope="col">Catégorie</th><th scope="col">Disponibles</th></tr></thead>
+  <tbody>
+  {% for livre in resultat.items %}
+    <tr>
+      <td>{{ livre.titre }}</td>
+      <td>{{ livre.auteurs | map(attribute="nom") | join(", ") }}</td>
+      <td>{{ livre.categorie }}</td>
+      <td>{{ livre.nb_disponibles }} / {{ livre.nb_exemplaires }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">Aucun livre trouvé.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<nav aria-label="Pagination" class="pagination">
+  {% if resultat.page > 1 %}<a href="?q={{ q | urlencode }}&page={{ resultat.page - 1 }}">← Précédent</a>{% endif %}
+  {% if resultat.page * resultat.taille < resultat.total %}<a href="?q={{ q | urlencode }}&page={{ resultat.page + 1 }}">Suivant →</a>{% endif %}
+</nav>
+{% endblock %}

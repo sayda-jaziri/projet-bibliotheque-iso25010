@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord – Bibliothèque{% endblock %}
+{% block contenu %}
+<h1>Tableau de bord</h1>
+<section class="indicateurs" aria-label="Indicateurs">
+  <div class="carte"><span class="valeur">{{ indicateurs.nb_livres }}</span><span>livres</span></div>
+  <div class="carte"><span class="valeur">{{ indicateurs.nb_adherents }}</span><span>adhérents</span></div>
+  <div class="carte"><span class="valeur">{{ indicateurs.prets_en_cours }}</span><span>prêts en cours</span></div>
+  <div class="carte"><span class="valeur">{{ indicateurs.prets_en_retard }}</span><span>prêts en retard</span></div>
+  <div class="carte"><span class="valeur">{{ (indicateurs.taux_retard * 100) | round(1) }} %</span><span>taux de retard</span></div>
+  <div class="carte"><span class="valeur">{{ indicateurs.penalites_impayees }} DT</span><span>pénalités impayées</span></div>
+</section>
+<h2>Top 5 des livres empruntés</h2>
+<ol>
+  {% for l in indicateurs.top_livres %}<li>{{ l.titre }} ({{ l.nb_prets }})</li>{% else %}<li>Aucun prêt.</li>{% endfor %}
+</ol>
+<p class="aide">Filtres par période et catégorie : <code>GET /api/dashboard?debut=AAAA-MM-JJ&amp;fin=…&amp;categorie=…</code></p>
+{% endblock %}

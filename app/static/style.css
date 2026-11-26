@@ -1,0 +1,22 @@
+:root { --bleu: #1f3a68; --gris: #f3f4f6; --rouge: #b42318; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #111; line-height: 1.5; }
+header { background: var(--bleu); }
+nav { display: flex; gap: 1rem; align-items: center; padding: .75rem 1.5rem; flex-wrap: wrap; }
+nav a, nav .qui { color: #fff; }
+nav .logo { font-weight: 700; margin-right: auto; text-decoration: none; }
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+a:focus, button:focus, input:focus { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.carte { background: var(--gris); border-radius: 8px; padding: 1rem; }
+form.carte { display: grid; gap: .5rem; max-width: 360px; }
+input { padding: .5rem; border: 1px solid #6b7280; border-radius: 4px; font-size: 1rem; }
+button { padding: .55rem 1rem; background: var(--bleu); color: #fff; border: 0; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+.erreur { color: var(--rouge); font-weight: 600; }
+.recherche { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #d1d5db; }
+caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+.pagination { display: flex; gap: 1rem; margin-top: 1rem; }
+.indicateurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+.indicateurs .valeur { display: block; font-size: 1.6rem; font-weight: 700; color: var(--bleu); }
+.aide { color: #4b5563; font-size: .9rem; }
