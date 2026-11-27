@@ -146,13 +146,17 @@ def deconnexion():
 # =============================================================================== catalogue / livres
 @router.get("/catalogue", response_class=HTMLResponse)
 def catalogue(request: Request, q: str | None = Query(default=None, max_length=100),
+              categorie: str | None = Query(default=None, max_length=80),
+              auteur: str | None = Query(default=None, max_length=150),
+              disponible: bool | None = None,
               page: int = Query(default=1, ge=1), db: Session = Depends(get_db)):
     utilisateur, refus = _acces(request, db)
     if refus:
         return refus
-    resultat = rechercher_livres(q=q, categorie=None, auteur=None, disponible=None,
+    resultat = rechercher_livres(q=q, categorie=categorie, auteur=auteur, disponible=disponible,
                                  page=page, taille=20, db=db, _=utilisateur)
-    return _page(request, "catalogue.html", utilisateur, q=q or "", resultat=resultat,
+    return _page(request, "catalogue.html", utilisateur, q=q or "", categorie=categorie or "",
+                 auteur=auteur or "", disponible=disponible, resultat=resultat,
                  personnel=utilisateur.role in PERSONNEL)
 
 

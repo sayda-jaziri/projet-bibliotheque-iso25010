@@ -15,6 +15,22 @@
     <label for="q">Rechercher un titre ou un ISBN</label>
     <input id="q" name="q" type="search" value="{{ q }}" maxlength="100" placeholder="Ex. : Python, 978…">
   </div>
+  <div class="champ">
+    <label for="categorie">Catégorie</label>
+    <input id="categorie" name="categorie" type="text" value="{{ categorie }}" maxlength="80" placeholder="Ex. : Roman">
+  </div>
+  <div class="champ">
+    <label for="auteur">Auteur</label>
+    <input id="auteur" name="auteur" type="text" value="{{ auteur }}" maxlength="150" placeholder="Nom de l’auteur">
+  </div>
+  <div class="champ">
+    <label for="disponible">Disponibilité</label>
+    <select id="disponible" name="disponible">
+      <option value="" {% if disponible is none %}selected{% endif %}>Tous les livres</option>
+      <option value="true" {% if disponible is sameas true %}selected{% endif %}>Disponibles</option>
+      <option value="false" {% if disponible is sameas false %}selected{% endif %}>Indisponibles</option>
+    </select>
+  </div>
   <button type="submit">Rechercher</button>
 </form>
 
@@ -52,7 +68,7 @@
 {% endif %}
 
 <nav aria-label="Pagination" class="pagination">
-  {% if resultat.page > 1 %}<a class="bouton secondaire" href="?q={{ q | urlencode }}&amp;page={{ resultat.page - 1 }}">← Précédent</a>{% endif %}
-  {% if resultat.page * resultat.taille < resultat.total %}<a class="bouton" href="?q={{ q | urlencode }}&amp;page={{ resultat.page + 1 }}">Suivant →</a>{% endif %}
+  {% if resultat.page > 1 %}<a class="bouton secondaire" href="?q={{ q | urlencode }}&amp;categorie={{ categorie | urlencode }}&amp;auteur={{ auteur | urlencode }}&amp;disponible={{ disponible if disponible is not none else '' }}&amp;page={{ resultat.page - 1 }}">← Précédent</a>{% endif %}
+  {% if resultat.page * resultat.taille < resultat.total %}<a class="bouton" href="?q={{ q | urlencode }}&amp;categorie={{ categorie | urlencode }}&amp;auteur={{ auteur | urlencode }}&amp;disponible={{ disponible if disponible is not none else '' }}&amp;page={{ resultat.page + 1 }}">Suivant →</a>{% endif %}
 </nav>
 {% endblock %}

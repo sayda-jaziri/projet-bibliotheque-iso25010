@@ -58,6 +58,21 @@ def test_SEC_succes_reinitialise_le_compteur(client, adherent):
 
 
 # ------------------------------------------------------------------ livres
+def test_catalogue_filtre_categorie_auteur_disponibilite_et_pagination(client, adherent, livres):
+    connecter(client, "adh@test.tn")
+    for livre in livres:
+        livre.categorie = "Roman"
+        livre.auteurs[0].nom = "Auteur Commun"
+    livres[0].exemplaires[0].disponible = False
+    page = client.get("/catalogue", params={
+        "categorie": "Roman", "auteur": "Commun", "disponible": "true", "page": 2,
+    })
+    assert page.status_code == 200
+    assert "name=\"categorie\"" in page.text and "Auteur Commun" in page.text
+    assert "disponible=true" in page.text and "page=2" in page.text
+    assert "Livre 0" not in page.text
+
+
 def test_bibliothecaire_cree_modifie_supprime_un_livre(client, biblio, db):
     connecter(client, "biblio@test.tn")
     assert client.get("/livres/nouveau").status_code == 200
