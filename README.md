@@ -3,6 +3,14 @@
 Application de gestion de bibliothèque (catalogue, prêts, pénalités, réservations, tableau de bord,
 journal d'audit) développée avec une stratégie de test multi-couches.
 
+## Sommaire
+
+- [1. Installation](#1-installation)
+- [2. Lancer les tests et générer les preuves](#2-lancer-les-tests-et-générer-les-preuves)
+- [3. Architecture (en couches)](#3-architecture-en-couches)
+- [4. Limites connues](#4-limites-connues)
+- [5. Dépannage](#5-dépannage)
+
 - **Rapport final** : [`docs/rapport_final_ISO25010.md`](docs/rapport_final_ISO25010.md) (et `.pdf`)
 - **Matrice de traçabilité** : [`docs/matrice_tracabilite.md`](docs/matrice_tracabilite.md)
 - **Preuves** (captures, logs bruts, rapports HTML) : [`reports/`](reports/)
