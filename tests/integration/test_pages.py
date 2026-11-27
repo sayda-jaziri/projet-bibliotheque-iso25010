@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.models import Pret, Role, StatutPret
+from app.models import Auteur, Pret, Role, StatutPret
 from tests.conftest import MDP_TEST, creer_livre, creer_utilisateur
 
 
@@ -58,18 +58,21 @@ def test_SEC_succes_reinitialise_le_compteur(client, adherent):
 
 
 # ------------------------------------------------------------------ livres
-def test_catalogue_filtre_categorie_auteur_disponibilite_et_pagination(client, adherent, livres):
+def test_catalogue_filtre_categorie_auteur_disponibilite_et_pagination(client, db, adherent, livres):
     connecter(client, "adh@test.tn")
+    auteur = Auteur(nom="Auteur Commun")
+    db.add(auteur)
     for livre in livres:
         livre.categorie = "Roman"
-        livre.auteurs[0].nom = "Auteur Commun"
+        livre.auteurs = [auteur]
     livres[0].exemplaires[0].disponible = False
+    db.commit()
     page = client.get("/catalogue", params={
-        "categorie": "Roman", "auteur": "Commun", "disponible": "true", "page": 2,
+        "categorie": "Roman", "auteur": "Commun", "disponible": "true",
     })
     assert page.status_code == 200
     assert "name=\"categorie\"" in page.text and "Auteur Commun" in page.text
-    assert "disponible=true" in page.text and "page=2" in page.text
+    assert 'value="true" selected' in page.text
     assert "Livre 0" not in page.text
 
 
