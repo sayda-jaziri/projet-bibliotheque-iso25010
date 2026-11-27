@@ -3,6 +3,8 @@
 Application de gestion de bibliothèque (catalogue, prêts, pénalités, réservations, tableau de bord,
 journal d'audit) développée avec une stratégie de test multi-couches.
 
+**Prérequis** : Docker Desktop (option A) ou Python 3.11+ (option B).
+
 ## Sommaire
 
 - [1. Installation](#1-installation)
