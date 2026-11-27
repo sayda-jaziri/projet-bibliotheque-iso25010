@@ -5,6 +5,15 @@ journal d'audit) développée avec une stratégie de test multi-couches.
 
 **Prérequis** : Docker Desktop (option A) ou Python 3.11+ (option B).
 
+## Démarrage rapide
+
+```powershell
+copy .env.example .env
+docker compose up --build
+```
+
+Puis ouvrir http://localhost:8000.
+
 ## Sommaire
 
 - [1. Installation](#1-installation)
