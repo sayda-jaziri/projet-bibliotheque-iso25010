@@ -1,8 +1,8 @@
 # Commande : docker run --rm --network biblio-propre_default -v %CD%\reports\zap:/zap/wrk:rw zaproxy/zap-stable zap-baseline.py -t http://app:8000 -m 2 -r zap_baseline_apres.html -J zap_baseline_apres.json -w zap_baseline_apres.md -z -silent
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 22:33:28
+# Date : 2026-11-26 23:04:59
 # Code de sortie : 2
-# Durée : 26.8 s
+# Durée : 21.4 s
 
 Using the Automation Framework
 Total of 14 URLs
@@ -73,7 +73,7 @@ WARN-NEW: Timestamp Disclosure - Unix [10096] x 5
 WARN-NEW: Modern Web Application [10109] x 1 
 	http://app:8000/docs (200 OK)
 WARN-NEW: Authentication Request Identified [10111] x 1 
-	http://app:8000/connexion (401 Unauthorized)
+	http://app:8000/connexion (429 Too Many Requests)
 WARN-NEW: Session Management Response Identified [10112] x 4 
 	http://app:8000 (200 OK)
 	http://app:8000/robots.txt (404 Not Found)

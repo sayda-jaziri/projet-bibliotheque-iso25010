@@ -1,8 +1,8 @@
 # Commande : pytest tests/e2e/test_parcours.py -m e2e --browser-channel msedge -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-msedge.xml --html=reports/e2e/e2e-msedge.html --self-contained-html
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 22:59:56
+# Date : 2026-11-26 23:26:42
 # Code de sortie : 0
-# Durée : 23.6 s
+# Durée : 43.4 s
 
 ============================= test session starts =============================
 platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
@@ -27,4 +27,4 @@ tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[chromium
 
 - generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-msedge.xml -
 - Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-msedge.html -
-============================= 9 passed in 21.04s ==============================
+============================= 9 passed in 40.34s ==============================

@@ -1,0 +1,264 @@
+# Commande : pytest tests/e2e/test_parcours.py -m e2e --browser-channel msedge -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-msedge.xml --html=reports/e2e/e2e-msedge.html --self-contained-html
+# Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+# Date : 2026-11-26 23:11:03
+# Code de sortie : 1
+# Durée : 170.2 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
+metadata: {'Python': '3.14.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'locust': '2.47.0', 'platformdirs': '4.14.8', 'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0'}}
+rootdir: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, platformdirs-4.14.8, cov-7.1.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0
+collecting ... collected 9 items
+
+tests/e2e/test_parcours.py::test_S0_navigateur_reellement_utilise[chromium] 
+NAVIGATEUR : moteur=chromium canal=msedge version=158.0.4370.33
+USER-AGENT : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+PASSED
+tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[chromium] FAILED
+tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[chromium] FAILED
+tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[chromium] FAILED
+tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[chromium] FAILED
+tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[chromium] FAILED
+tests/e2e/test_parcours.py::test_S7_mauvais_mot_de_passe[chromium] PASSED
+tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium] FAILED
+tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[chromium] PASSED
+
+================================== FAILURES ===================================
+_________ test_S1_connexion_bibliothecaire_tableau_de_bord[chromium] __________
+
+page = <Page url='http://127.0.0.1:8001/connexion'>
+capture = <function capture.<locals>._capturer at 0x0000024756E3FC10>
+
+    def test_S1_connexion_bibliothecaire_tableau_de_bord(page, capture):
+        se_connecter(page, *BIBLIO)
+>       expect(page).to_have_url(re.compile(r"/tableau-de-bord$"))
+E       AssertionError: Page URL expected to be 're.compile('/tableau-de-bord$')'
+E       Actual value: http://127.0.0.1:8001/connexion 
+E       Call log:
+E         - Expect "to_have_url" with timeout 5000ms
+E           14 × locator resolved to <html lang="fr">…</html>
+E              - unexpected value "http://127.0.0.1:8001/connexion"
+E       
+E       Aria snapshot:
+E       - banner:
+E         - navigation "Navigation principale":
+E           - link "Bibliothèque":
+E             - /url: /
+E           - link "Se connecter":
+E             - /url: /connexion
+E       - main:
+E         - heading "Connexion" [level=1]
+E         - paragraph: Accédez au catalogue et à vos prêts.
+E         - alert: Echec de connexion
+E         - text: Adresse email
+E         - textbox "Adresse email":
+E           - /placeholder: nom@exemple.tn
+E         - text: Mot de passe
+E         - textbox "Mot de passe"
+E         - button "Se connecter"
+
+tests\e2e\test_parcours.py:39: AssertionError
+__________________ test_S2_recherche_et_pagination[chromium] __________________
+
+page = <Page url='http://127.0.0.1:8001/connexion'>
+capture = <function capture.<locals>._capturer at 0x0000024756ED3530>
+
+    def test_S2_recherche_et_pagination(page, capture):
+        se_connecter(page, *BIBLIO)
+        page.goto(f"{BASE_URL}/catalogue")
+>       page.get_by_label("Rechercher un titre ou un ISBN").fill("Livre 12")
+
+tests\e2e\test_parcours.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+.venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x0000024756EC8050>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x0000024756EC2610>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_label("Rechercher un titre ou un ISBN")
+
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+________________ test_S3_creer_et_modifier_un_livre[chromium] _________________
+
+page = <Page url='http://127.0.0.1:8001/connexion'>
+capture = <function capture.<locals>._capturer at 0x0000024756E28F60>
+
+    def test_S3_creer_et_modifier_un_livre(page, capture):
+        isbn = isbn_unique()
+        se_connecter(page, *BIBLIO)
+        page.goto(f"{BASE_URL}/catalogue")
+>       page.get_by_role("link", name="+ Ajouter un livre").click()
+
+tests\e2e\test_parcours.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x00000247572F5040>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x0000024756EF8460>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_role("link", name="+ Ajouter un livre")
+
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+________________ test_S4_S5_pret_et_workflow_complet[chromium] ________________
+
+page = <Page url='http://127.0.0.1:8001/connexion'>
+capture = <function capture.<locals>._capturer at 0x0000024756DD66C0>
+
+    def test_S4_S5_pret_et_workflow_complet(page, capture):
+        se_connecter(page, *BIBLIO)
+        # Préparation par l'interface : un livre + un exemplaire
+        page.goto(f"{BASE_URL}/livres/nouveau")
+>       page.get_by_label("ISBN-13").fill(isbn_unique())
+
+tests\e2e\test_parcours.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+.venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x0000024756DA6850>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x0000024756F0D170>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_label("ISBN-13")
+
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+___________________ test_S6_adherent_acces_refuse[chromium] ___________________
+
+page = <Page url='http://127.0.0.1:8001/connexion'>
+capture = <function capture.<locals>._capturer at 0x0000024757116C40>
+
+    def test_S6_adherent_acces_refuse(page, capture):
+        se_connecter(page, *ADHERENT)
+        reponse = page.goto(f"{BASE_URL}/tableau-de-bord")
+>       assert reponse.status == 403
+E       AssertionError: assert 200 == 403
+E        +  where 200 = <Response url='http://127.0.0.1:8001/connexion' request=<Request url='http://127.0.0.1:8001/connexion' method='GET'>>.status
+
+tests\e2e\test_parcours.py:117: AssertionError
+__________ test_S8_adherent_reserve_un_livre_indisponible[chromium] ___________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=C:\Users\sayda\AppData\Local\ms-playwright\chromium-1255\chrome-win64\chrome.exe> version=158.0.4370.33>
+capture = <function capture.<locals>._capturer at 0x0000024756F2E2A0>
+
+    def test_S8_adherent_reserve_un_livre_indisponible(browser, capture):
+        # L'admin crée un emprunteur neuf (sinon RM1 – max 3 prêts – bloquerait les exécutions répétées)
+        suffixe = isbn_unique()[-6:]
+        nom_emprunteur, email_emprunteur = f"Emprunteur {suffixe}", f"emprunteur{suffixe}@biblio.tn"
+        ctx_adm = browser.new_context()
+        pad = ctx_adm.new_page()
+        se_connecter(pad, *ADMIN)
+        pad.goto(f"{BASE_URL}/admin/utilisateurs")
+        pad.get_by_label("Nom", exact=True).fill(nom_emprunteur)
+        pad.get_by_label("Email").fill(email_emprunteur)
+        pad.get_by_label("Mot de passe (8 caractères min.)").fill("Emprunteur1234!")
+        pad.get_by_role("button", name="Créer le compte").click()
+        expect(pad.get_by_role("status")).to_have_text("Utilisateur créé.")
+        ctx_adm.close()
+    
+        # Le bibliothécaire crée un livre à 1 exemplaire et le prête à cet emprunteur
+        ctx_b = browser.new_context(viewport={"width": 1366, "height": 800})
+        pb = ctx_b.new_page()
+        se_connecter(pb, *BIBLIO)
+        pb.goto(f"{BASE_URL}/livres/nouveau")
+>       pb.get_by_label("ISBN-13").fill(isbn_unique())
+
+tests\e2e\test_parcours.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+.venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+.venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <playwright._impl.utils.zones.Zone object at 0x0000024756DA7700>
+func = <function ChannelOwner._wrap_api_call.<locals>.finish.<locals>.<lambda> at 0x0000024756F3E090>
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -> R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+>           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.fill: Timeout 30000ms exceeded.
+E           Call log:
+E             - waiting for get_by_label("ISBN-13")
+
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError
+- generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-msedge.xml -
+- Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-msedge.html -
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_parcours.py::test_S1_connexion_bibliothecaire_tableau_de_bord[chromium]
+FAILED tests/e2e/test_parcours.py::test_S2_recherche_et_pagination[chromium]
+FAILED tests/e2e/test_parcours.py::test_S3_creer_et_modifier_un_livre[chromium]
+FAILED tests/e2e/test_parcours.py::test_S4_S5_pret_et_workflow_complet[chromium]
+FAILED tests/e2e/test_parcours.py::test_S6_adherent_acces_refuse[chromium] - ...
+FAILED tests/e2e/test_parcours.py::test_S8_adherent_reserve_un_livre_indisponible[chromium]
+=================== 6 failed, 3 passed in 167.00s (0:02:47) ===================

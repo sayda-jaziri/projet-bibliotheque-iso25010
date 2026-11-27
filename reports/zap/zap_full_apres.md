@@ -20,17 +20,17 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
 | Medium | Exceeded High | http://app:8000 | Percentage of responses with status code 4xx | 50 % |
-| Low | Exceeded High | http://app:8000 | Percentage of slow responses | 61 % |
-| Info | Informational | http://app:8000 | Percentage of responses with status code 2xx | 50 % |
+| Low | Exceeded High | http://app:8000 | Percentage of slow responses | 64 % |
+| Info | Informational | http://app:8000 | Percentage of responses with status code 2xx | 51 % |
 | Info | Informational | http://app:8000 | Percentage of responses with status code 3xx | 3 % |
-| Info | Informational | http://app:8000 | Percentage of endpoints with content type application/json | 14 % |
-| Info | Informational | http://app:8000 | Percentage of endpoints with content type image/svg+xml | 7 % |
-| Info | Informational | http://app:8000 | Percentage of endpoints with content type text/css | 7 % |
+| Info | Informational | http://app:8000 | Percentage of endpoints with content type application/json | 11 % |
+| Info | Informational | http://app:8000 | Percentage of endpoints with content type image/svg+xml | 5 % |
+| Info | Informational | http://app:8000 | Percentage of endpoints with content type text/css | 5 % |
 | Info | Informational | http://app:8000 | Percentage of endpoints with content type text/html | 63 % |
-| Info | Informational | http://app:8000 | Percentage of endpoints with content type text/javascript | 7 % |
+| Info | Informational | http://app:8000 | Percentage of endpoints with content type text/javascript | 5 % |
 | Info | Informational | http://app:8000 | Percentage of endpoints with method GET | 38 % |
 | Info | Informational | http://app:8000 | Percentage of endpoints with method POST | 61 % |
-| Info | Informational | http://app:8000 | Count of total endpoints | 735    |
+| Info | Informational | http://app:8000 | Count of total endpoints | 731    |
 
 
 
@@ -46,7 +46,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Timestamp Disclosure - Unix | Low | Systemic |
 | Authentication Request Identified | Informational | 1 |
 | Session Management Response Identified | Informational | 4 |
-| User Controllable HTML Element Attribute (Potential XSS) | Informational | 2 |
+| User Controllable HTML Element Attribute (Potential XSS) | Informational | 3 |
 
 
 
@@ -78,8 +78,8 @@ Even if the web server properly restricts Path Traversal attempts in the URL pat
   * Attack: `prets`
   * Evidence: ``
   * Other Info: ``
-* URL: http://app:8000/livres/10004/exemplaires
-  * Node Name: `http://app:8000/livres/10004/exemplaires ()(code,csrf_token)`
+* URL: http://app:8000/livres/1/exemplaires
+  * Node Name: `http://app:8000/livres/1/exemplaires ()(code,csrf_token)`
   * Method: `POST`
   * Parameter: `code`
   * Attack: `exemplaires`
@@ -143,36 +143,36 @@ A timestamp was disclosed by the application/web server. - Unix
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `1795728512`
-  * Other Info: `1795728512, which evaluates to: 2026-11-26 21:28:32.`
-* URL: http://app:8000/livres/1001
-  * Node Name: `http://app:8000/livres/1001`
+  * Evidence: `1795730393`
+  * Other Info: `1795730393, which evaluates to: 2026-11-26 21:59:53.`
+* URL: http://app:8000/livres/10
+  * Node Name: `http://app:8000/livres/10`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `1795728512`
-  * Other Info: `1795728512, which evaluates to: 2026-11-26 21:28:32.`
-* URL: http://app:8000/livres/1003
-  * Node Name: `http://app:8000/livres/1003`
+  * Evidence: `1795730393`
+  * Other Info: `1795730393, which evaluates to: 2026-11-26 21:59:53.`
+* URL: http://app:8000/livres/10000
+  * Node Name: `http://app:8000/livres/10000`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `1795728512`
-  * Other Info: `1795728512, which evaluates to: 2026-11-26 21:28:32.`
-* URL: http://app:8000/livres/nouveau
-  * Node Name: `http://app:8000/livres/nouveau`
+  * Evidence: `1795730393`
+  * Other Info: `1795730393, which evaluates to: 2026-11-26 21:59:53.`
+* URL: http://app:8000/livres/1004
+  * Node Name: `http://app:8000/livres/1004`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `1795728512`
-  * Other Info: `1795728512, which evaluates to: 2026-11-26 21:28:32.`
+  * Evidence: `1795730393`
+  * Other Info: `1795730393, which evaluates to: 2026-11-26 21:59:53.`
 * URL: http://app:8000/prets
   * Node Name: `http://app:8000/prets`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `1795728512`
-  * Other Info: `1795728512, which evaluates to: 2026-11-26 21:28:32.`
+  * Evidence: `1795730393`
+  * Other Info: `1795730393, which evaluates to: 2026-11-26 21:59:53.`
 
 Instances: Systemic
 
@@ -315,6 +315,24 @@ action=AUTEUR_CREE
 
 The user-controlled value was:
 auteur_cree`
+* URL: http://app:8000/admin/audit%3Faction=AUTEUR_CREE&page=2
+  * Node Name: `http://app:8000/admin/audit (action,page)`
+  * Method: `GET`
+  * Parameter: `action`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: `User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:
+
+http://app:8000/admin/audit?action=AUTEUR_CREE&page=2
+
+appears to include user input in:
+a(n) [option] tag [value] attribute
+
+The user input found was:
+action=AUTEUR_CREE
+
+The user-controlled value was:
+auteur_cree`
 * URL: http://app:8000/prets%3Fstatut=EN_COURS
   * Node Name: `http://app:8000/prets (statut)`
   * Method: `GET`
@@ -335,7 +353,7 @@ The user-controlled value was:
 en_cours`
 
 
-Instances: 2
+Instances: 3
 
 ### Solution
 

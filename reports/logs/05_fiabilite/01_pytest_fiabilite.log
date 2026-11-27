@@ -1,6 +1,6 @@
 # Commande : pytest tests/reliability -v -p no:cacheprovider
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 22:35:38
+# Date : 2026-11-26 23:06:44
 # Code de sortie : 0
 # Durée : 6.4 s
 
@@ -19,4 +19,4 @@ tests/reliability/test_transactions.py::test_base_indisponible_renvoie_503 PASSE
 tests/reliability/test_transactions.py::test_emprunts_repetes_meme_exemplaire_un_seul_reussit PASSED [ 83%]
 tests/reliability/test_transactions.py::test_entrees_invalides_jamais_500 PASSED [100%]
 
-============================== 6 passed in 2.91s ==============================
+============================== 6 passed in 3.00s ==============================

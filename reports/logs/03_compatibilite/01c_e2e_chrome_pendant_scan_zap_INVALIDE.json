@@ -1,0 +1,1 @@
+{"titre": "Compatibilité – mêmes scénarios E2E dans Google Chrome", "commande": "pytest tests/e2e/test_parcours.py -m e2e --browser-channel chrome -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-chrome.xml --html=reports/e2e/e2e-chrome.html --self-contained-html", "date": "26/11/2026 23:13:55", "code": 1, "duree": 171.800958, "dernieres": 22}

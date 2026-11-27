@@ -1,1 +1,1 @@
-{"titre": "Maintenabilité – Ruff (style, bugs, sécurité, complexité C901 ≤ 10)", "commande": "ruff check . --statistics", "date": "26/11/2026 22:35:46", "code": 0, "duree": 0.127256, "dernieres": 0}
+{"titre": "Maintenabilité – Ruff (style, bugs, sécurité, complexité C901 ≤ 10) – version finale", "commande": "ruff check . --statistics", "date": "26/11/2026 23:06:53", "code": 0, "duree": 0.110542, "dernieres": 0}

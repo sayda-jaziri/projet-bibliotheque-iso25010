@@ -1,10 +1,10 @@
 # Commande : tools\zap_scans.cmd full zap_full_apres
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 22:33:56
+# Date : 2026-11-26 23:05:22
 # Code de sortie : 0
-# Durée : 1229.2 s
+# Durée : 1233.7 s
 
-Total of 744 URLs
+Total of 741 URLs
 PASS: Directory Browsing [0]
 PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
 PASS: Swagger UI Secret & Vulnerability Detector [100043]
@@ -117,13 +117,13 @@ PASS: Cloud Metadata Potentially Exposed [90034]
 PASS: Server Side Template Injection [90035]
 PASS: Server Side Template Injection (Blind) [90036]
 PASS: Remote OS Command Injection (Time Based) [90037]
-WARN-NEW: Timestamp Disclosure - Unix [10096] x 10 
+WARN-NEW: Timestamp Disclosure - Unix [10096] x 8 
 	http://app:8000/admin/utilisateurs (200 OK)
-	http://app:8000/livres/nouveau (200 OK)
 	http://app:8000/prets (200 OK)
-	http://app:8000/livres/1001 (200 OK)
-	http://app:8000/livres/1003 (200 OK)
+	http://app:8000/livres/10000 (200 OK)
+	http://app:8000/livres/10 (200 OK)
+	http://app:8000/livres/1004 (200 OK)
 WARN-NEW: Path Traversal [6] x 2 
-	http://app:8000/livres/10004/exemplaires (200 OK)
+	http://app:8000/livres/1/exemplaires (200 OK)
 	http://app:8000/prets?statut=prets (200 OK)
 FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 2	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 112

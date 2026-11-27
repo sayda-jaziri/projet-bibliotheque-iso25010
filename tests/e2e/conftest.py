@@ -29,6 +29,7 @@ def capture(browser_channel, browser_name):
     def _capturer(page, nom: str, pleine: bool = False):
         chemin = CAPTURES / dossier / f"e2e_{navigateur}_{nom}.png"
         chemin.parent.mkdir(parents=True, exist_ok=True)
+        page.wait_for_timeout(900)  # fin des animations d'apparition : capture lisible
         page.screenshot(path=str(chemin), full_page=pleine)
         return chemin
 

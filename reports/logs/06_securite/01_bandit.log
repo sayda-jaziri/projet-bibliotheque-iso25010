@@ -1,16 +1,16 @@
 # Commande : bandit -r app -c pyproject.toml
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 22:36:05
+# Date : 2026-11-26 23:07:05
 # Code de sortie : 0
-# Durée : 0.7 s
+# Durée : 1.1 s
 
-Run started:2026-11-26 21:36:06.125741+00:00
+Run started:2026-11-26 22:07:06.691783+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 1539
+	Total lines of code: 1553
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 

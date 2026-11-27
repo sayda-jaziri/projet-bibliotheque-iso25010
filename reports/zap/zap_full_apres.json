@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.0",
-	"@generated": "Thu, 26 Nov 2026 21:54:23",
-	"created": "2026-11-26T21:54:23.957352651Z",
+	"@generated": "Thu, 26 Nov 2026 22:25:54",
+	"created": "2026-11-26T22:25:54.922015087Z",
 	"insights":[
 		{
 			"level": "Medium",
@@ -18,7 +18,7 @@
 			"site": "http://app:8000",
 			"key": "insight.response.slow",
 			"description": "Percentage of slow responses",
-			"statistic": "61"
+			"statistic": "64"
 		},
 		{
 			"level": "Info",
@@ -26,7 +26,7 @@
 			"site": "http://app:8000",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "50"
+			"statistic": "51"
 		},
 		{
 			"level": "Info",
@@ -42,7 +42,7 @@
 			"site": "http://app:8000",
 			"key": "insight.endpoint.ctype.application/json",
 			"description": "Percentage of endpoints with content type application/json",
-			"statistic": "14"
+			"statistic": "11"
 		},
 		{
 			"level": "Info",
@@ -50,7 +50,7 @@
 			"site": "http://app:8000",
 			"key": "insight.endpoint.ctype.image/svg+xml",
 			"description": "Percentage of endpoints with content type image/svg+xml",
-			"statistic": "7"
+			"statistic": "5"
 		},
 		{
 			"level": "Info",
@@ -58,7 +58,7 @@
 			"site": "http://app:8000",
 			"key": "insight.endpoint.ctype.text/css",
 			"description": "Percentage of endpoints with content type text/css",
-			"statistic": "7"
+			"statistic": "5"
 		},
 		{
 			"level": "Info",
@@ -74,7 +74,7 @@
 			"site": "http://app:8000",
 			"key": "insight.endpoint.ctype.text/javascript",
 			"description": "Percentage of endpoints with content type text/javascript",
-			"statistic": "7"
+			"statistic": "5"
 		},
 		{
 			"level": "Info",
@@ -98,7 +98,7 @@
 			"site": "http://app:8000",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "735"
+			"statistic": "731"
 		}
 	],
 	"site":[ 
@@ -130,8 +130,8 @@
 						},
 						{
 							"id": "24",
-							"uri": "http://app:8000/livres/10004/exemplaires",
-							"nodeName": "http:\/\/app:8000\/livres\/10004\/exemplaires ()(code,csrf_token)",
+							"uri": "http://app:8000/livres/1/exemplaires",
+							"nodeName": "http:\/\/app:8000\/livres\/1\/exemplaires ()(code,csrf_token)",
 							"method": "POST",
 							"param": "code",
 							"attack": "exemplaires",
@@ -146,7 +146,7 @@
 					"reference": "<p>https://owasp.org/www-community/attacks/Path_Traversal</p><p>https://cwe.mitre.org/data/definitions/22.html</p>",
 					"cweid": "22",
 					"wascid": "33",
-					"sourceid": "24353"
+					"sourceid": "24260"
 				},
 				{
 					"pluginid": "10096",
@@ -165,58 +165,58 @@
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "1795728512",
-							"otherinfo": "1795728512, which evaluates to: 2026-11-26 21:28:32."
+							"evidence": "1795730393",
+							"otherinfo": "1795730393, which evaluates to: 2026-11-26 21:59:53."
 						},
 						{
 							"id": "8",
-							"uri": "http://app:8000/livres/1001",
-							"nodeName": "http:\/\/app:8000\/livres\/1001",
+							"uri": "http://app:8000/livres/10",
+							"nodeName": "http:\/\/app:8000\/livres\/10",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "1795728512",
-							"otherinfo": "1795728512, which evaluates to: 2026-11-26 21:28:32."
-						},
-						{
-							"id": "9",
-							"uri": "http://app:8000/livres/1003",
-							"nodeName": "http:\/\/app:8000\/livres\/1003",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "1795728512",
-							"otherinfo": "1795728512, which evaluates to: 2026-11-26 21:28:32."
-						},
-						{
-							"id": "6",
-							"uri": "http://app:8000/livres/nouveau",
-							"nodeName": "http:\/\/app:8000\/livres\/nouveau",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "1795728512",
-							"otherinfo": "1795728512, which evaluates to: 2026-11-26 21:28:32."
+							"evidence": "1795730393",
+							"otherinfo": "1795730393, which evaluates to: 2026-11-26 21:59:53."
 						},
 						{
 							"id": "7",
+							"uri": "http://app:8000/livres/10000",
+							"nodeName": "http:\/\/app:8000\/livres\/10000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795730393",
+							"otherinfo": "1795730393, which evaluates to: 2026-11-26 21:59:53."
+						},
+						{
+							"id": "11",
+							"uri": "http://app:8000/livres/1004",
+							"nodeName": "http:\/\/app:8000\/livres\/1004",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1795730393",
+							"otherinfo": "1795730393, which evaluates to: 2026-11-26 21:59:53."
+						},
+						{
+							"id": "6",
 							"uri": "http://app:8000/prets",
 							"nodeName": "http:\/\/app:8000\/prets",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "1795728512",
-							"otherinfo": "1795728512, which evaluates to: 2026-11-26 21:28:32."
+							"evidence": "1795730393",
+							"otherinfo": "1795730393, which evaluates to: 2026-11-26 21:59:53."
 						}
 					],
 					"count": "5",
 					"systemic": true,
 					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
-					"otherinfo": "<p>1795728512, which evaluates to: 2026-11-26 21:28:32.</p>",
+					"otherinfo": "<p>1795730393, which evaluates to: 2026-11-26 21:59:53.</p>",
 					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
 					"cweid": "497",
 					"wascid": "13",
-					"sourceid": "29"
+					"sourceid": "26"
 				},
 				{
 					"pluginid": "10111",
@@ -229,7 +229,7 @@
 					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
 					"instances":[ 
 						{
-							"id": "21",
+							"id": "17",
 							"uri": "http://app:8000/admin/utilisateurs",
 							"nodeName": "http:\/\/app:8000\/admin\/utilisateurs ()(csrf_token,email,mot_de_passe,nom,role)",
 							"method": "POST",
@@ -246,7 +246,7 @@
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "222"
+					"sourceid": "203"
 				},
 				{
 					"pluginid": "10112",
@@ -259,7 +259,7 @@
 					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
 					"instances":[ 
 						{
-							"id": "4",
+							"id": "1",
 							"uri": "http://app:8000",
 							"nodeName": "http:\/\/app:8000",
 							"method": "GET",
@@ -279,7 +279,7 @@
 							"otherinfo": "cookie:csrf_token"
 						},
 						{
-							"id": "2",
+							"id": "4",
 							"uri": "http://app:8000/robots.txt",
 							"nodeName": "http:\/\/app:8000\/robots.txt",
 							"method": "GET",
@@ -289,7 +289,7 @@
 							"otherinfo": "cookie:csrf_token"
 						},
 						{
-							"id": "1",
+							"id": "2",
 							"uri": "http://app:8000/sitemap.xml",
 							"nodeName": "http:\/\/app:8000\/sitemap.xml",
 							"method": "GET",
@@ -319,7 +319,7 @@
 					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
 					"instances":[ 
 						{
-							"id": "22",
+							"id": "18",
 							"uri": "http://app:8000/admin/audit?action=AUTEUR_CREE",
 							"nodeName": "http:\/\/app:8000\/admin\/audit (action)",
 							"method": "GET",
@@ -329,7 +329,17 @@
 							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://app:8000/admin/audit?action=AUTEUR_CREE\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\naction=AUTEUR_CREE\n\nThe user-controlled value was:\nauteur_cree"
 						},
 						{
-							"id": "23",
+							"id": "20",
+							"uri": "http://app:8000/admin/audit?action=AUTEUR_CREE&page=2",
+							"nodeName": "http:\/\/app:8000\/admin\/audit (action,page)",
+							"method": "GET",
+							"param": "action",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://app:8000/admin/audit?action=AUTEUR_CREE&page=2\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\naction=AUTEUR_CREE\n\nThe user-controlled value was:\nauteur_cree"
+						},
+						{
+							"id": "19",
 							"uri": "http://app:8000/prets?statut=EN_COURS",
 							"nodeName": "http:\/\/app:8000\/prets (statut)",
 							"method": "GET",
@@ -339,14 +349,14 @@
 							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://app:8000/prets?statut=EN_COURS\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nstatut=EN_COURS\n\nThe user-controlled value was:\nen_cours"
 						}
 					],
-					"count": "2",
+					"count": "3",
 					"systemic": false,
 					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
 					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://app:8000/admin/audit?action=AUTEUR_CREE</p><p></p><p>appears to include user input in:</p><p>a(n) [option] tag [value] attribute</p><p></p><p>The user input found was:</p><p>action=AUTEUR_CREE</p><p></p><p>The user-controlled value was:</p><p>auteur_cree</p>",
 					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
 					"cweid": "20",
 					"wascid": "20",
-					"sourceid": "372"
+					"sourceid": "379"
 				}
 			]
 		}

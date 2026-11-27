@@ -1,6 +1,6 @@
 # Commande : radon raw app -s
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 22:36:03
+# Date : 2026-11-26 23:07:03
 # Code de sortie : 0
 # Durée : 0.4 s
 
@@ -29,17 +29,17 @@ app\database.py
         (C % S): 4%
         (C + M % L): 2%
 app\main.py
-    LOC: 135
-    LLOC: 79
-    SLOC: 90
+    LOC: 143
+    LLOC: 86
+    SLOC: 95
     Comments: 6
-    Single comments: 8
+    Single comments: 9
     Multi: 3
-    Blank: 34
+    Blank: 36
     - Comment Stats
         (C % L): 4%
-        (C % S): 7%
-        (C + M % L): 7%
+        (C % S): 6%
+        (C + M % L): 6%
 app\models.py
     LOC: 179
     LLOC: 151
@@ -53,17 +53,17 @@ app\models.py
         (C % S): 2%
         (C + M % L): 6%
 app\schemas.py
-    LOC: 154
-    LLOC: 180
-    SLOC: 102
-    Comments: 7
-    Single comments: 7
+    LOC: 162
+    LLOC: 185
+    SLOC: 107
+    Comments: 9
+    Single comments: 9
     Multi: 0
-    Blank: 45
+    Blank: 46
     - Comment Stats
-        (C % L): 5%
-        (C % S): 7%
-        (C + M % L): 5%
+        (C % L): 6%
+        (C % S): 8%
+        (C + M % L): 6%
 app\security.py
     LOC: 129
     LLOC: 95
@@ -101,9 +101,9 @@ app\routes\auth.py
         (C % S): 5%
         (C + M % L): 8%
 app\routes\catalogue.py
-    LOC: 197
+    LOC: 198
     LLOC: 132
-    SLOC: 156
+    SLOC: 157
     Comments: 3
     Single comments: 5
     Multi: 0
@@ -125,9 +125,9 @@ app\routes\dashboard.py
         (C % S): 1%
         (C + M % L): 1%
 app\routes\pages.py
-    LOC: 488
+    LOC: 490
     LLOC: 318
-    SLOC: 389
+    SLOC: 391
     Comments: 11
     Single comments: 11
     Multi: 4
@@ -233,14 +233,14 @@ app\services\__init__.py
         (C % S): 0%
         (C + M % L): 0%
 ** Total **
-    LOC: 2014
-    LLOC: 1379
-    SLOC: 1482
-    Comments: 51
-    Single comments: 66
+    LOC: 2033
+    LLOC: 1391
+    SLOC: 1495
+    Comments: 53
+    Single comments: 69
     Multi: 29
-    Blank: 437
+    Blank: 440
     - Comment Stats
         (C % L): 3%
-        (C % S): 3%
+        (C % S): 4%
         (C + M % L): 4%

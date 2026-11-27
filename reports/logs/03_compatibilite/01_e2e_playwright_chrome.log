@@ -1,8 +1,8 @@
 # Commande : pytest tests/e2e/test_parcours.py -m e2e --browser-channel chrome -v -s -p no:cacheprovider -W ignore::DeprecationWarning --junitxml=reports/e2e/junit-chrome.xml --html=reports/e2e/e2e-chrome.html --self-contained-html
 # Répertoire : C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque
-# Date : 2026-11-26 23:00:22
+# Date : 2026-11-26 23:27:27
 # Code de sortie : 0
-# Durée : 24.1 s
+# Durée : 41.9 s
 
 ============================= test session starts =============================
 platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\.venv\Scripts\python.exe
@@ -27,4 +27,4 @@ tests/e2e/test_parcours.py::test_S9_admin_gestion_utilisateurs_et_audit[chromium
 
 - generated xml file: C:\Users\sayda\Desktop\Test-logiciel\projet-bibliotheque\reports\e2e\junit-chrome.xml -
 - Generated html report: file:///C:/Users/sayda/Desktop/Test-logiciel/projet-bibliotheque/reports/e2e/e2e-chrome.html -
-============================= 9 passed in 21.62s ==============================
+============================= 9 passed in 39.59s ==============================
