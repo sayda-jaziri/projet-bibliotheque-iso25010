@@ -88,3 +88,11 @@ Client API ─► routes/*.py (JSON) ─────┼─► services/ (règles
 ## 4. Limites connues
 Voir la section « Limites » du rapport final (recette SUS avec de vrais utilisateurs à réaliser par le groupe,
 migrations Alembic, limiteur de connexion en mémoire par processus, etc.).
+
+## 5. Dépannage
+
+- Le port 8000 est déjà utilisé : définir `APP_PORT` dans le fichier `.env` (valeur par défaut : 8000), puis relancer `docker compose up --build`.
+- Les comptes de démonstration sont absents : exécuter `python -m scripts.seed`.
+- Sans `DATABASE_URL`, l'application utilise le fichier SQLite `bibliotheque.db` ; pour PostgreSQL, renseigner `DATABASE_URL` dans `.env`.
+- Tests de performance (Locust) : utiliser `127.0.0.1` et non `localhost`.
+- Le fichier `.env` doit être créé à partir de `.env.example` avant `docker compose up` (`copy .env.example .env`).
