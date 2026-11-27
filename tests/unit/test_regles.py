@@ -94,9 +94,12 @@ def test_emprunt_valide_ne_leve_rien():
     [
         ("9782070360024", True),
         ("978-2-07-036002-4", True),  # tirets acceptés
+        (" 978 2070360024 ", True),  # espaces externes et internes acceptés
         ("9782070360025", False),  # mauvaise clé
         ("978207036002", False),  # 12 chiffres
         ("97820703600AB", False),  # lettres
+        ("978/2070360024", False),  # séparateur inattendu
+        ("978\u00a02070360024", False),  # espace insécable non autorisé
         ("", False),
     ],
 )

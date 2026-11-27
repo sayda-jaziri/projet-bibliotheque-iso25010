@@ -63,7 +63,8 @@ def calculer_penalite(jours_retard: int) -> float:
 
 # --- RM6 : ISBN ----------------------------------------------------------------------------
 def normaliser_isbn(isbn: str) -> str:
-    return isbn.replace("-", "").replace(" ", "").strip()
+    """Retire les séparateurs ISBN usuels sans accepter d'autres caractères."""
+    return isbn.replace("-", "").replace(" ", "")
 
 
 def cle_isbn13(douze_chiffres: str) -> str:
